@@ -41,7 +41,7 @@ const footYear=new Date().getFullYear();
 const icon=(name,size=20)=>{const attrs=`width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"`;const paths={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',chevron:'<path d="m9 18 6-6-6-6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',share:'<path d="M15 8 9 12l6 4"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',external:'<path d="M13 5h6v6M19 5l-9 9"/><path d="M18 14v5H5V6h6"/>',book:'<path d="M4 5c4-1 6 0 8 2 2-2 4-3 8-2v14c-4-1-6 0-8 2-2-2-4-3-8-2zM12 7v14"/>'};return `<svg ${attrs}>${paths[name]||paths.arrow}</svg>`};
 function nav(current='all'){
   const item=k=>`<a class="nav-item ${current===k?'selected':''}" href="/category/${k}/">${cats[k]}</a>`;
-  return `<nav class="main-nav" id="main-nav" aria-label="주요 메뉴"><div class="shell nav-inner"><div class="nav-items"><a class="nav-item ${current==='all'?'selected':''}" href="/">종합</a>${categoryKeys.map(item).join('')}<a class="nav-item ${current==='paper'?'selected':''}" href="/paper/">신문보기</a><a class="nav-item ${current==='reporters'?'selected':''}" href="/reporters/">기자 소개</a><a class="nav-item ${current==='about'?'selected':''}" href="/about/">새벽누리 소개</a></div></div></nav>`;
+  return `<nav class="main-nav" id="main-nav" aria-label="주요 메뉴"><div class="shell nav-inner"><div class="nav-items"><a class="nav-item ${current==='all'?'selected':''}" href="/">종합</a>${categoryKeys.map(item).join('')}<a class="nav-item ${current==='paper'?'selected':''}" href="/paper/">신문보기</a><a class="nav-item ${current==='reporters'?'selected':''}" href="/reporters/">기자 소개</a><a class="nav-item ${current==='about'?'selected':''}" href="/about/">새벽누리 소개</a><a class="nav-item ${current==='support'?'selected':''}" href="/support/"${current==='support'?' aria-current="page"':''}>후원 안내</a></div></div></nav>`;
 }
 function shell(content,{title='',current='all',description='',ogImage='',canonical='',isHome=false,jsonLd=null}={}){const name=escape(site.name||'새벽누리'),tt=title?`${escape(title)} | ${name}`:`${name} | 청소년들을 위한 언론`;const now=fmtDate(new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()));const canonicalURL=site.site_url&&canonical?`<link rel="canonical" href="${escape(String(site.site_url).replace(/\/$/,'')+canonical)}">`:'';const socials=ogImage?`<meta property="og:image" content="${escape(site.site_url||'')}${escape(ogImage)}">`:'';
 return `<!doctype html><html lang="ko"><head><link rel="icon" type="image/png" href="/assets/dawnuri-symbol.png">
@@ -66,44 +66,177 @@ function articlePage(a){const related=articles.filter(x=>x.slug!==a.slug&&(x.cat
 function categoryPage(k){const arr=articles.filter(x=>x.category===k);return shell(`<div class="shell listing-page"><div class="page-hero"><span>NEWS / ${k.toUpperCase()}</span><h1>${escape(cats[k])}</h1><p>${{society:'사회 현안을 사실과 다양한 관점으로 전합니다',economy:'경제의 변화를 알기 쉽게 전합니다',sports:'스포츠 현장의 열정을 기록합니다',culture:'문화와 예술의 새로운 시선을 소개합니다',world:'세계 곳곳의 주요 소식을 전합니다',local:'우리 곁의 지역 현장을 기록합니다',education:'교육과 청소년의 다양한 목소리를 전합니다',feature:'한 걸음 더 깊이 들여다보는 기획 이야기'}[k]}</p></div><div class="listing-toolbar"><b>${arr.length}개의 기사</b><span>최신순</span></div><div class="listing-grid">${arr.map(a=>articleCard(a,'tile')).join('')||'<p class="empty-state">아직 등록된 기사가 없습니다.</p>'}</div></div>`,{title:`${cats[k]} 뉴스`,current:k})}
 function searchPage(){const searchable=articles.map(a=>({title:a.title,summary:a.summary,category:a.category,author:a.author,date:a.date,href:aURL(a),cover:a.cover}));return shell(`<div class="shell listing-page"><div class="page-hero"><span>SEARCH / ARCHIVE</span><h1>기사 검색</h1><p>새벽누리의 기사를 찾아보세요.</p></div><form class="full-search" id="full-search"><label class="sr-only" for="query">검색어</label>${icon('search',20)}<input id="query" name="q" type="search" placeholder="궁금한 주제를 입력하세요" autocomplete="off"><button>검색</button></form><div class="search-filters"><button class="filter-button active" data-category="all">전체</button>${Object.keys(cats).filter(k=>k!=='all').map(k=>`<button class="filter-button" data-category="${k}">${cats[k]}</button>`).join('')}</div><div id="search-count" class="listing-toolbar"><b>모든 기사</b></div><div id="search-results" class="listing-grid"></div><script id="search-data" type="application/json">${JSON.stringify(searchable).replace(/</g,'\\u003c')}</script></div>`,{title:'기사 검색'})}
 function paperPage(){return shell(`<div class="shell listing-page"><div class="page-hero"><span>ARCHIVE / PRINT EDITION</span><h1>신문 아카이브</h1><p>종이 위에 남겨 온 새벽누리의 기록을 모았습니다.</p></div><div class="paper-explain">${icon('book',22)}<div><b>신문 PDF 열람 안내</b><p>신문 호수별 PDF를 확인할 수 있습니다. PDF가 아직 등록되지 않은 경우 등록 전으로 표시됩니다.</p></div></div><div class="issue-grid">${issues.map((s,i)=>`<div class="issue"><div class="issue-cover"><span>THE DAWNURI-NEWS</span><b>새벽누리</b><hr><i>청소년의 시선으로 세상을 기록하다</i><div class="issue-number">VOL. ${String(issues.length-i).padStart(2,'0')}</div></div><div class="issue-info"><span>PRINT EDITION ${s.date?`· ${fmtDate(s.date)}`:''}</span><h3>${escape(s.title)}</h3><p>${escape(s.description||'새벽누리 신문 아카이브')}</p>${s.pdf&&safeURL(s.pdf)?`<a href="${escape(safeURL(s.pdf))}" target="_blank" rel="noopener">PDF 열람 ${icon('external',15)}</a>`:`<span class="issue-pending">PDF 등록 전</span>`}</div></div>`).join('')}</div></div>`,{title:'신문 아카이브',current:'paper'})}
-function supportPage(){return shell(`<style>
-.support-page{padding-bottom:72px}
-.support-hero{position:relative;isolation:isolate;overflow:hidden;margin:34px auto 26px;padding:clamp(34px,7vw,76px);border-radius:22px;background:linear-gradient(132deg,#14313d 0%,#1e5257 100%);color:#fff}
-.support-hero:after{content:"";position:absolute;z-index:-1;width:390px;height:390px;right:-90px;top:-175px;border:1px solid rgba(220,191,140,.28);border-radius:50%;box-shadow:0 0 0 44px rgba(220,191,140,.05),0 0 0 90px rgba(220,191,140,.035)}
-.support-kicker{display:inline-flex;align-items:center;gap:9px;color:#e0c99e;font-size:11px;font-weight:800;letter-spacing:.17em}
-.support-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#dcbf8c}
-.support-hero h1{max-width:700px;margin:18px 0 16px;font-size:clamp(36px,6vw,66px);line-height:1.18;letter-spacing:-.065em}
-.support-hero p{max-width:650px;margin:0;color:#d4e0df;font-size:clamp(15px,1.8vw,18px);line-height:1.85}
-.support-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:29px}
-.support-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 17px;border:1px solid transparent;border-radius:7px;font-weight:750;transition:transform .18s ease,background .18s ease}
-.support-button:hover{transform:translateY(-2px)}
-.support-button--light{background:#fff;color:#17323e}
-.support-button--outline{border-color:rgba(255,255,255,.36);color:#fff}
-.support-status{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:26px;align-items:start;margin:22px auto;padding:clamp(22px,4vw,34px);border:1px solid #e3e9e8;border-radius:16px;background:#f5f8f7}
-.support-status-label{display:inline-flex;align-items:center;gap:8px;color:#8a5c24;font-size:12px;font-weight:800;letter-spacing:.04em}
-.support-status-label:before{content:"";width:8px;height:8px;border-radius:50%;background:#d39a48}
-.support-status h2{margin:9px 0 8px;font-size:clamp(22px,3vw,30px);line-height:1.35;letter-spacing:-.045em}
-.support-status p{margin:0;color:#596a6e;line-height:1.8}
-.support-section{margin:56px auto}
-.support-section-head{max-width:650px;margin-bottom:23px}
-.support-section-head .overline{color:#206c70;font-size:11px;font-weight:800;letter-spacing:.14em}
-.support-section-head h2{margin:7px 0 8px;font-size:clamp(24px,3.4vw,35px);line-height:1.35;letter-spacing:-.05em}
-.support-section-head p{margin:0;color:#65757c;line-height:1.8}
-.support-use-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.support-use-card{min-height:200px;padding:23px;border:1px solid #dce3e5;border-radius:14px;background:#fff}
-.support-use-number{color:#a58a5b;font-size:12px;font-weight:800;letter-spacing:.12em}
-.support-use-card h3{margin:22px 0 8px;font-size:19px;letter-spacing:-.035em}
-.support-use-card p{margin:0;color:#65757c;line-height:1.75}
-.support-member{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:clamp(24px,4vw,38px);border-radius:16px;background:#edf3f1}
-.support-member .support-section-head{margin:0}
-.support-member .support-button{white-space:nowrap}
-.support-principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
-.support-principle{padding:20px 0;border-top:2px solid #d8e1df}
-.support-principle h3{margin:0 0 7px;font-size:16px}
-.support-principle p{margin:0;color:#65757c;line-height:1.75}
-.support-note{margin-top:22px;padding:15px 18px;border-left:3px solid #dcbf8c;background:#fbfaf6;color:#5d6869;font-size:13px;line-height:1.75}
-@media(max-width:700px){.support-status{grid-template-columns:1fr;gap:10px}.support-use-grid,.support-principles{grid-template-columns:1fr}.support-use-card{min-height:0}.support-member{grid-template-columns:1fr}.support-member .support-button{justify-self:start}.support-hero:after{right:-230px}}
-</style><div class="shell support-page"><section class="support-hero"><span class="support-kicker">DAWNURI / SUPPORT</span><h1>청소년의 기록을<br>함께 이어갑니다.</h1><p>새벽누리는 학교와 지역, 우리 사회의 이야기를 청소년의 시선으로 취재하고 기록합니다. 후원 안내와 준비 상황을 이곳에서 투명하게 전하겠습니다.</p><div class="support-actions"><a class="support-button support-button--light" href="#support-status">후원 준비 상황 보기 ${icon('arrow',17)}</a><a class="support-button support-button--outline" href="/paper/">신문 아카이브 보기 ${icon('book',17)}</a></div></section><section class="support-status" id="support-status" aria-labelledby="support-status-title"><div><span class="support-status-label">후원 접수 준비 중</span><h2 id="support-status-title">아직 신청이나 결제를 받고 있지 않아요.</h2></div><div><p>공식 후원 방식과 사용 계획, 후원회원 전용 지면의 제공 기준을 먼저 정리한 뒤 이 페이지에서 안내하겠습니다. 현재 이 페이지에서는 이름이나 연락처 등 개인정보를 입력받지 않습니다.</p></div></section><section class="support-section" id="support-plan"><div class="support-section-head"><span class="overline">SUPPORT PLAN / DRAFT</span><h2>후원이 시작되면 이런 기록을 이어가겠습니다.</h2><p>아래는 검토 중인 사용 계획입니다. 실제 후원 모집 전에 범위와 안내 방법을 확정해 공개하겠습니다.</p></div><div class="support-use-grid"><article class="support-use-card"><span class="support-use-number">01 / REPORTING</span><h3>취재와 현장 기록</h3><p>지역 취재 이동과 인터뷰, 사진·영상 기록에 필요한 비용을 검토합니다.</p></article><article class="support-use-card"><span class="support-use-number">02 / EDITION</span><h3>편집과 발행</h3><p>기사 편집, 디자인, 인쇄와 디지털 지면 제작에 필요한 비용을 검토합니다.</p></article><article class="support-use-card"><span class="support-use-number">03 / ARCHIVE</span><h3>자료 보관과 운영</h3><p>신문 아카이브와 온라인 매체 운영에 필요한 비용을 검토합니다.</p></article></div><p class="support-note">후원금 모집을 시작하기 전, 후원 방법·사용 범위·내역 공개 방식과 문의 창구를 먼저 안내하겠습니다.</p></section><section class="support-section support-member" aria-labelledby="support-member-title"><div class="support-section-head"><span class="overline">MEMBER EDITION</span><h2 id="support-member-title">후원회원 전용 PDF 지면</h2><p>전용 지면은 PDF의 권리와 비공개 보관, 회원 확인 절차를 점검한 뒤 제공할 예정입니다. 현재 회원 신청·로그인 기능은 열려 있지 않습니다.</p></div><a class="support-button support-button--outline" style="border-color:#9aaba7;color:#25444a" href="/paper/">공개 신문 아카이브 보기 ${icon('arrow',16)}</a></section><section class="support-section"><div class="support-section-head"><span class="overline">OUR PROMISE</span><h2>모집을 시작하기 전에 먼저 공개할 내용</h2></div><div class="support-principles"><article class="support-principle"><h3>후원 방식과 담당</h3><p>공식 계좌·결제 방식과 책임 운영자를 안내하겠습니다.</p></article><article class="support-principle"><h3>사용 계획과 기록</h3><p>후원금의 사용 범위와 결과를 어떻게 알릴지 정리하겠습니다.</p></article><article class="support-principle"><h3>회원 정보 보호</h3><p>회원 정보를 받기 전 필요한 항목과 보유 기간을 먼저 안내하겠습니다.</p></article></div></section></div>`,{title:'후원 안내',current:'support',description:'새벽누리 후원 준비 상황과 후원회원 전용 지면 계획을 안내합니다.',canonical:'/support/'})}
+function supportPage() {
+  return shell(`<style>
+.support-page {
+  --support-ink: #0f2747;
+  --support-muted: #405d73;
+  --support-blue: #17649a;
+  --support-border: #d8e6ef;
+  --support-pale: #f2f7fb;
+  max-width: 82rem;
+  padding-top: clamp(1.25rem, 4vw, 3.25rem);
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+  font-size: 1.125rem;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.support-page h1,
+.support-page h2,
+.support-page h3 {
+  line-height: 1.35;
+  letter-spacing: -.04em;
+}
+.support-page h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  color: #fff;
+}
+.support-page h2 {
+  margin: 0 0 .75rem;
+  color: var(--support-ink);
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+}
+.support-page h3 {
+  margin: 0 0 .5rem;
+  color: var(--support-ink);
+  font-size: 1.25rem;
+}
+.support-page p {
+  margin: 0;
+  color: var(--support-muted);
+}
+.support-page .support-hero {
+  padding: clamp(1.75rem, 5.5vw, 4.5rem);
+  border-radius: 1rem;
+  background: var(--support-ink);
+}
+.support-page .support-hero p {
+  max-width: 48rem;
+  color: #e2edf5;
+  font-size: clamp(1.125rem, 2vw, 1.25rem);
+}
+.support-page .support-status {
+  margin-top: 1.25rem;
+  scroll-margin-top: 1.5rem;
+}
+.support-page .support-section {
+  margin-top: clamp(2.25rem, 5.5vw, 4.25rem);
+}
+.support-page .support-section-head {
+  max-width: 52rem;
+}
+.support-page .support-panel {
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  border: 1px solid var(--support-border);
+  border-radius: .875rem;
+  background: var(--support-pale);
+}
+.support-page .support-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.support-page .support-use-card {
+  padding: clamp(1.25rem, 2.8vw, 1.75rem);
+  border: 1px solid var(--support-border);
+  border-radius: .75rem;
+}
+.support-page .support-principle {
+  padding-top: 1rem;
+  border-top: 2px solid var(--support-border);
+}
+.support-page .support-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  max-width: 100%;
+  margin-top: 1.25rem;
+  padding: .5rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  color: var(--support-blue);
+  background: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.support-page .support-link:hover {
+  color: var(--support-ink);
+  background: #e8f3fb;
+}
+.support-page .support-link:focus-visible {
+  outline: 2px solid #4098cf;
+  outline-offset: 3px;
+}
+@media (max-width: 740px) {
+  .support-page {
+    font-size: 1.0625rem;
+  }
+  .support-page .support-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</style>
+<div class="shell support-page">
+  <header class="support-hero">
+    <h1>후원 안내</h1>
+    <p>새벽누리는 청소년의 시선으로 학교와 지역, 우리 사회의 이야기를 기록합니다. 취재와 신문 발행을 이어가기 위한 후원 계획을 소개합니다.</p>
+    <a class="support-link" href="#support-status">후원 준비 상황 보기</a>
+  </header>
+  <section class="support-status support-panel" id="support-status" aria-labelledby="support-status-title">
+    <h2 id="support-status-title">후원 접수 준비 중</h2>
+    <p>후원 방법과 신청 일정, 후원금 사용 내역을 공개하는 방법이 정해지면 이 페이지에서 안내하겠습니다.</p>
+  </section>
+  <section class="support-section" aria-labelledby="support-plan-title">
+    <div class="support-section-head">
+      <h2 id="support-plan-title">후원금 사용 계획</h2>
+      <p>후원금은 다음과 같은 활동에 사용하는 방안을 검토하고 있습니다.</p>
+    </div>
+    <div class="support-grid">
+      <article class="support-use-card">
+        <h3>취재와 현장 기록</h3>
+        <p>지역 취재에 드는 교통비와 인터뷰, 사진·영상 기록에 필요한 비용입니다.</p>
+      </article>
+      <article class="support-use-card">
+        <h3>편집과 발행</h3>
+        <p>기사 편집과 디자인, 인쇄와 디지털 지면 제작에 필요한 비용입니다.</p>
+      </article>
+      <article class="support-use-card">
+        <h3>아카이브와 홈페이지 운영</h3>
+        <p>지난 신문을 보관하고 독자들이 웹사이트에서 찾아볼 수 있게 하는 데 필요한 비용입니다.</p>
+      </article>
+    </div>
+  </section>
+  <section class="support-section support-panel" aria-labelledby="support-member-title">
+    <h2 id="support-member-title">후원회원 전용 PDF 지면</h2>
+    <p>후원회원이 PDF 지면을 열람할 수 있는 공간을 준비하고 있습니다. 열람이 시작되면 이용 방법을 이곳에서 안내하겠습니다.</p>
+    <a class="support-link" href="/paper/">공개 신문 아카이브 보기</a>
+  </section>
+  <section class="support-section" aria-labelledby="support-disclosure-title">
+    <h2 id="support-disclosure-title">후원 접수 전에 공개할 내용</h2>
+    <div class="support-grid">
+      <article class="support-principle">
+        <h3>후원 방법과 문의처</h3>
+        <p>공식 후원 방법과 문의할 수 있는 창구를 안내합니다.</p>
+      </article>
+      <article class="support-principle">
+        <h3>사용 범위와 내역 공개</h3>
+        <p>후원금이 어디에 쓰이고 내역을 어떻게 확인할 수 있는지 안내합니다.</p>
+      </article>
+      <article class="support-principle">
+        <h3>후원회원 정보 보호</h3>
+        <p>신청에 필요한 정보와 보관 기간을 안내합니다.</p>
+      </article>
+    </div>
+  </section>
+</div>`, { title: '후원 안내', current: 'support', description: '새벽누리 후원 준비 상황과 후원회원 전용 지면 계획을 안내합니다.', canonical: '/support/' });
+}
 function aboutPage(){return shell(`<div class="shell about-feature-shell"><section class="about-feature" aria-labelledby="about-feature-title"><div class="about-feature-orbit" aria-hidden="true"></div><div class="about-feature-copy"><span class="about-feature-kicker">ABOUT / DAWNURI NEWS</span><h1 id="about-feature-title">청소년의 시선이<br>세상의 이야기가 됩니다.</h1><p>우리가 살아가는 학교와 지역, 그 안의 작은 목소리까지.<br>새벽누리는 청소년의 눈으로 오늘을 기록합니다.</p><div class="about-feature-actions"><a class="about-feature-cta" href="#about-story">새벽누리 알아보기 ${icon('arrow',19)}</a><a class="about-feature-link" href="/paper/">지난 신문 보기 ${icon('chevron',16)}</a></div></div><div class="about-feature-art" aria-label="새벽누리 신문을 표현한 디자인 일러스트"><div class="about-paper"><div class="about-paper-brand"><img src="/assets/dawnuri-symbol.png" alt="" width="35" height="35"><div class="about-paper-head">새벽누리</div></div><div class="about-paper-rule"></div><div class="about-paper-photo"><div class="about-paper-sun"></div><div class="about-paper-horizon"></div></div><strong>오늘의 시선으로<br>내일을 기록합니다.</strong><span>DAWNURI NEWS · YOUTH PRESS</span></div></div></section></div><div class="shell about-body" id="about-story"><div class="about-kicker">WHO WE ARE</div><div class="about-body-content"><h2>우리의 시선이 뉴스의 시작이 됩니다.</h2><p>${escape(site.about)}</p><p>새벽누리는 학교 현장의 소식부터 지역과 문화, 사회적 이슈까지 다양한 이야기를 담아내고자 합니다. 취재 현장에서 사실을 확인하고, 서로 다른 목소리에 귀를 기울이는 언론을 지향합니다.</p></div></div><div class="shell values"><div><span>01 / TRUTH</span><h3>사실 확인</h3><p>확인된 사실과 출처에 기반해 보도합니다.</p></div><div><span>02 / BALANCE</span><h3>균형과 존중</h3><p>다양한 관점을 존중하고 편견 없는 표현을 추구합니다.</p></div><div><span>03 / YOUTH</span><h3>청소년의 관점</h3><p>청소년의 경험과 목소리가 보도의 출발점입니다.</p></div></div><section class="shell identity-section" aria-labelledby="identity-title"><div class="identity-intro"><span>OFFICIAL IDENTITY</span><h2 id="identity-title">새벽누리의 이름과 상징</h2><p>떠오르는 빛을 형상화한 공식 로고를 사용합니다. 익숙한 우리의 이름을 중심에 두고, 청소년의 관점과 새로운 시작을 담아냈습니다.</p></div><div class="identity-card"><img src="/assets/dawnuri-official-horizontal.png" alt="새벽누리 공식 가로형 로고: 일출 심벌과 새벽누리 제호, 청소년들을 위한 언론 새벽누리라는 표기" loading="lazy"></div></section><div class="shell about-reporters-teaser"><span class="eyebrow">OUR REPORTERS</span><div><h2>이야기를 기록하는 사람들</h2><p>새벽누리를 만들어가는 기자들을 만나보세요. 공개에 동의한 기자의 프로필과 기사만 소개합니다.</p></div><a href="/reporters/">기자 소개 보기 ${icon('arrow',16)}</a></div><div class="shell about-contact"><div><span>CONTACT</span><h2>새로운 이야기를 기다립니다.</h2></div><div><p>취재 제보와 협력 문의는 새벽누리의 공식 채널을 통해 받습니다.</p>${site.contact_email?`<a href="mailto:${escape(site.contact_email)}">${icon('mail',18)} ${escape(site.contact_email)}</a>`:`<span class="pending-contact">공식 이메일을 준비하고 있어요.</span>`}<small>※ 개인정보나 민감한 제보 내용은 공개 게시판에 적지 마세요.</small></div></div>`,{title:'새벽누리 소개',current:'about'})}
 function reporterIndex(){const cards=reporters.map(r=>{const count=articles.filter(a=>assignedReporter(a)?.slug===r.slug).length;return `<a class="reporter-card" href="/reporter/${encodeURIComponent(r.slug)}/"><div class="reporter-photo">${r.photo&&safeURL(r.photo)?img(r.photo,r.display_name+' 기자 프로필 사진'): `<span aria-hidden="true">${escape(String(r.display_name).slice(0,1))}</span>`}</div><div class="reporter-card-body"><span class="reporter-role">${escape(r.role||'기자')}</span><h2>${escape(r.display_name)}</h2>${r.beat?`<p class="reporter-beat">${escape(r.beat)}</p>`:''}<p>${escape(r.bio||'새벽누리 기자')}</p><span class="reporter-count">발행 기사 ${count}건 ${icon('arrow',14)}</span></div></a>`}).join('');return shell(`<div class="shell listing-page reporters-page"><div class="page-hero"><span>PEOPLE / DAWNURI</span><h1>새벽누리 기자 소개</h1><p>새벽누리의 소식을 취재하고 기록하는 사람들입니다.</p></div>${reporters.length?`<div class="reporter-grid">${cards}</div>`:'<div class="reporter-empty"><h2>공개된 기자 소개를 준비하고 있습니다.</h2><p>기자 프로필은 본인의 공개 동의를 받은 후 등록합니다. 계정 정보와 개인 연락처는 게시하지 않습니다.</p></div>'}</div>`,{title:'기자 소개',current:'reporters'})}
 function reporterPage(r){const list=articles.filter(a=>assignedReporter(a)?.slug===r.slug);return shell(`<div class="shell listing-page reporter-detail"><div class="breadcrumb"><a href="/">홈</a>${icon('chevron',13)}<a href="/reporters/">기자 소개</a></div><div class="reporter-profile"><div class="reporter-photo reporter-photo-large">${r.photo&&safeURL(r.photo)?img(r.photo,r.display_name+' 기자 프로필 사진'): `<span aria-hidden="true">${escape(String(r.display_name).slice(0,1))}</span>`}</div><div><span class="reporter-role">${escape(r.role||'기자')}</span><h1>${escape(r.display_name)}</h1>${r.beat?`<p class="reporter-beat">담당 분야: ${escape(r.beat)}</p>`:''}<p class="reporter-bio">${escape(r.bio||'새벽누리 기자')}</p></div></div><div class="listing-toolbar"><b>${escape(r.display_name)}의 발행 기사 ${list.length}건</b></div><div class="listing-grid">${list.map(a=>articleCard(a,'tile')).join('')||'<p class="empty-state">아직 발행한 기사가 없습니다.</p>'}</div></div>`,{title:r.display_name+' 기자',current:'reporters',description:r.bio||'새벽누리 기자 소개'})}
