@@ -703,9 +703,18 @@ a:focus-visible,button:focus-visible,input:focus-visible {outline:3px solid #2FA
   .spotlight .cat-strip{margin-bottom:35px}
 }
 
+.home .home-sidebar {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
 .home-support-banner {
-  display: block;
-  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  margin-top: clamp(1.125rem, 2.35vw, 1.75rem);
   padding: clamp(1.25rem, 2.8vw, 2rem);
   border-radius: .5rem;
   background: var(--deep);
