@@ -152,6 +152,12 @@ function supportPage() {
         <dd>이 안내 게시일부터 1년간</dd>
       </dl>
       <p>접수는 이 안내를 게시하는 즉시 시작하며, 모금 상황에 따라 조기 마감될 수 있습니다.</p>
+      ${site.contact_email ? `<div class="support-deposit-notice">
+        <h3>입금 후 알려주세요</h3>
+        <p>후원금을 보내신 뒤 입금자명·입금일·금액을 이메일로 알려주세요. 보내주신 내용은 입금 확인에 사용합니다.</p>
+        <p>정기이체는 첫 입금 때 알려주시고, 입금자명이 바뀌면 다시 알려주세요.</p>
+        <a href="mailto:${escape(site.contact_email)}?subject=${encodeURIComponent('새벽누리 후원 입금 확인')}">${escape(site.contact_email)}</a>
+      </div>` : ''}
     </div>
   </section>
   <section class="shell" aria-labelledby="support-plan-title">
