@@ -128,10 +128,10 @@ function supportPage() {
       <div class="about-feature-copy">
         <span class="about-feature-kicker">SUPPORT / DAWNURI NEWS</span>
         <h1 id="support-title">새벽누리 후원 안내</h1>
-        <p>청소년 기자들이 학교와 지역의 이야기를 취재하고<br>
-        신문을 발행할 수 있도록 후원을 준비하고 있습니다.</p>
+        <p>청소년 기자들이 취재한 학교와 지역의 이야기가<br>
+        매달 새벽누리 신문으로 독자를 만날 수 있도록 함께해 주세요.</p>
         <div class="about-feature-actions">
-          <a class="about-feature-cta" href="#support-status">후원 준비 상황 보기 ${icon('arrow',19)}</a>
+          <a class="about-feature-cta" href="#support-status">후원 계좌 보기 ${icon('arrow',19)}</a>
           <a class="about-feature-link" href="/about/">새벽누리 소개 ${icon('chevron',16)}</a>
         </div>
       </div>
@@ -140,27 +140,37 @@ function supportPage() {
   </div>
   <section class="shell about-body" id="support-status" aria-labelledby="support-status-title">
     <div class="about-body-content">
-      <h2 id="support-status-title">후원 접수 준비 중</h2>
-      <p>후원 방법과 신청 일정, 후원금 사용 내역을 공개하는 방법이 정해지면 이 페이지에서 안내하겠습니다.</p>
+      <h2 id="support-status-title">후원 계좌</h2>
+      <dl class="support-account">
+        <dt>은행</dt>
+        <dd>IBK 기업은행</dd>
+        <dt>계좌번호</dt>
+        <dd class="support-account-number">560-062524-04-019</dd>
+        <dt>예금주</dt>
+        <dd>새벽누리</dd>
+        <dt>모집 기간</dt>
+        <dd>이 안내 게시일부터 1년간</dd>
+      </dl>
+      <p>접수는 이 안내를 게시하는 즉시 시작하며, 모금 상황에 따라 조기 마감될 수 있습니다.</p>
     </div>
   </section>
   <section class="shell" aria-labelledby="support-plan-title">
     <header class="about-body support-section-heading">
-      <h2 id="support-plan-title">후원금 사용 계획</h2>
-      <p>후원금은 다음과 같은 활동에 사용하는 방안을 검토하고 있습니다.</p>
+      <h2 id="support-plan-title">후원금 사용처</h2>
+      <p>보내주신 후원금은 새벽누리 신문의 편집·인쇄·배포에 사용합니다.</p>
     </header>
     <div class="values">
       <div>
-        <h3>취재와 현장 기록</h3>
-        <p>지역 취재에 드는 교통비와 인터뷰, 사진·영상 기록에 필요한 비용입니다.</p>
+        <h3>편집과 디자인</h3>
+        <p>기사를 교정하고 읽기 쉬운 지면으로 편집합니다.</p>
       </div>
       <div>
-        <h3>편집과 발행</h3>
-        <p>기사 편집과 디자인, 인쇄와 디지털 지면 제작에 필요한 비용입니다.</p>
+        <h3>인쇄와 지면 제작</h3>
+        <p>신문을 인쇄하고 디지털 지면을 제작합니다.</p>
       </div>
       <div>
-        <h3>아카이브와 홈페이지 운영</h3>
-        <p>지난 신문을 보관하고 독자들이 웹사이트에서 찾아볼 수 있게 하는 데 필요한 비용입니다.</p>
+        <h3>신문 배포</h3>
+        <p>발행한 신문을 독자에게 전달하는 데 사용합니다.</p>
       </div>
     </div>
   </section>
@@ -171,26 +181,14 @@ function supportPage() {
     </div>
     <a href="/paper/">공개 신문 아카이브 보기 ${icon('arrow',16)}</a>
   </section>
-  <section class="shell" aria-labelledby="support-disclosure-title">
-    <header class="about-body support-section-heading">
-      <h2 id="support-disclosure-title">후원 접수 전에 공개할 내용</h2>
-    </header>
-    <div class="values">
-      <div>
-        <h3>후원 방법과 문의처</h3>
-        <p>공식 후원 방법과 문의할 수 있는 창구를 안내합니다.</p>
-      </div>
-      <div>
-        <h3>사용 범위와 내역 공개</h3>
-        <p>후원금이 어디에 쓰이고 내역을 어떻게 확인할 수 있는지 안내합니다.</p>
-      </div>
-      <div>
-        <h3>후원회원 정보 보호</h3>
-        <p>신청에 필요한 정보와 보관 기간을 안내합니다.</p>
-      </div>
+  <section class="shell about-contact" aria-labelledby="support-contact-title">
+    <div><h2 id="support-contact-title">후원 문의</h2></div>
+    <div>
+      <p>입금 확인이나 후원금 사용 내역에 대해 문의할 수 있습니다.</p>
+      ${site.contact_email ? `<a href="mailto:${escape(site.contact_email)}">${icon('mail',18)} ${escape(site.contact_email)}</a>` : '<a href="/about/">새벽누리 공식 연락처 보기</a>'}
     </div>
   </section>
-</div>`, { title: '후원 안내', current: 'support', description: '새벽누리 후원 준비 상황과 후원회원 전용 지면 계획을 안내합니다.', canonical: '/support/' });
+</div>`, { title: '후원 안내', current: 'support', description: '새벽누리 후원 계좌, 월간 신문 제작을 위한 후원금 사용처와 문의 방법을 안내합니다.', canonical: '/support/' });
 }
 function aboutPage(){return shell(`<div class="shell about-feature-shell"><section class="about-feature" aria-labelledby="about-feature-title"><div class="about-feature-orbit" aria-hidden="true"></div><div class="about-feature-copy"><span class="about-feature-kicker">ABOUT / DAWNURI NEWS</span><h1 id="about-feature-title">청소년의 시선이<br>세상의 이야기가 됩니다.</h1><p>우리가 살아가는 학교와 지역, 그 안의 작은 목소리까지.<br>새벽누리는 청소년의 눈으로 오늘을 기록합니다.</p><div class="about-feature-actions"><a class="about-feature-cta" href="#about-story">새벽누리 알아보기 ${icon('arrow',19)}</a><a class="about-feature-link" href="/paper/">지난 신문 보기 ${icon('chevron',16)}</a></div></div><div class="about-feature-art" aria-label="새벽누리 신문을 표현한 디자인 일러스트">${dawnuriPaper()}</div></section></div><div class="shell about-body" id="about-story"><div class="about-kicker">WHO WE ARE</div><div class="about-body-content"><h2>우리의 시선이 뉴스의 시작이 됩니다.</h2><p>${escape(site.about)}</p><p>새벽누리는 학교 현장의 소식부터 지역과 문화, 사회적 이슈까지 다양한 이야기를 담아내고자 합니다. 취재 현장에서 사실을 확인하고, 서로 다른 목소리에 귀를 기울이는 언론을 지향합니다.</p></div></div><div class="shell values"><div><span>01 / TRUTH</span><h3>사실 확인</h3><p>확인된 사실과 출처에 기반해 보도합니다.</p></div><div><span>02 / BALANCE</span><h3>균형과 존중</h3><p>다양한 관점을 존중하고 편견 없는 표현을 추구합니다.</p></div><div><span>03 / YOUTH</span><h3>청소년의 관점</h3><p>청소년의 경험과 목소리가 보도의 출발점입니다.</p></div></div><section class="shell identity-section" aria-labelledby="identity-title"><div class="identity-intro"><span>OFFICIAL IDENTITY</span><h2 id="identity-title">새벽누리의 이름과 상징</h2><p>떠오르는 빛을 형상화한 공식 로고를 사용합니다. 익숙한 우리의 이름을 중심에 두고, 청소년의 관점과 새로운 시작을 담아냈습니다.</p></div><div class="identity-card"><img src="/assets/dawnuri-official-horizontal.png" alt="새벽누리 공식 가로형 로고: 일출 심벌과 새벽누리 제호, 청소년들을 위한 언론 새벽누리라는 표기" loading="lazy"></div></section><div class="shell about-reporters-teaser" style="margin-bottom:0"><span class="eyebrow">OUR REPORTERS</span><div><h2>이야기를 기록하는 사람들</h2><p>새벽누리를 만들어가는 기자들을 만나보세요. 공개에 동의한 기자의 프로필과 기사만 소개합니다.</p></div><a href="/reporters/">기자 소개 보기 ${icon('arrow',16)}</a></div><section class="shell about-reporters-teaser" aria-labelledby="about-support-title" style="border-top:0"><span class="eyebrow">SUPPORT</span><div><h2 id="about-support-title">새벽누리 후원 안내</h2><p>청소년 기자들의 취재와 신문 발행을 이어가기 위한 후원 계획과 준비 상황을 안내합니다.</p></div><a href="/support/">후원 안내 보기</a></section><div class="shell about-contact"><div><span>CONTACT</span><h2>새로운 이야기를 기다립니다.</h2></div><div><p>취재 제보와 협력 문의는 새벽누리의 공식 채널을 통해 받습니다.</p>${site.contact_email?`<a href="mailto:${escape(site.contact_email)}">${icon('mail',18)} ${escape(site.contact_email)}</a>`:`<span class="pending-contact">공식 이메일을 준비하고 있어요.</span>`}<small>※ 개인정보나 민감한 제보 내용은 공개 게시판에 적지 마세요.</small></div></div>`,{title:'새벽누리 소개',current:'about'})}
 function reporterIndex(){const cards=reporters.map(r=>{const count=articles.filter(a=>assignedReporter(a)?.slug===r.slug).length;return `<a class="reporter-card" href="/reporter/${encodeURIComponent(r.slug)}/"><div class="reporter-photo">${r.photo&&safeURL(r.photo)?img(r.photo,r.display_name+' 기자 프로필 사진'): `<span aria-hidden="true">${escape(String(r.display_name).slice(0,1))}</span>`}</div><div class="reporter-card-body"><span class="reporter-role">${escape(r.role||'기자')}</span><h2>${escape(r.display_name)}</h2>${r.beat?`<p class="reporter-beat">${escape(r.beat)}</p>`:''}<p>${escape(r.bio||'새벽누리 기자')}</p><span class="reporter-count">발행 기사 ${count}건 ${icon('arrow',14)}</span></div></a>`}).join('');return shell(`<div class="shell listing-page reporters-page"><div class="page-hero"><span>PEOPLE / DAWNURI</span><h1>새벽누리 기자 소개</h1><p>새벽누리의 소식을 취재하고 기록하는 사람들입니다.</p></div>${reporters.length?`<div class="reporter-grid">${cards}</div>`:'<div class="reporter-empty"><h2>공개된 기자 소개를 준비하고 있습니다.</h2><p>기자 프로필은 본인의 공개 동의를 받은 후 등록합니다. 계정 정보와 개인 연락처는 게시하지 않습니다.</p></div>'}</div>`,{title:'기자 소개',current:'reporters'})}
