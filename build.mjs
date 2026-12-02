@@ -90,12 +90,20 @@ function home(){const featured=extras.slice(0,2),latest=articles.slice(0,6),more
   </div>
   <a class="home-support-banner" href="/support/" aria-labelledby="home-support-title home-support-action">
     <div class="about-feature-orbit" aria-hidden="true"></div>
-    <div class="home-support-art" aria-hidden="true">${dawnuriPaper()}</div>
     <div class="home-support-copy">
       <h2 id="home-support-title">새벽누리를 후원해주세요!</h2>
       <p>청소년 기자들의 취재와 신문 발행을 이어갈 후원 계획을 살펴보세요.</p>
-      <span class="home-support-action" id="home-support-action">후원 안내 보기</span>
     </div>
+    <div class="home-support-art" aria-hidden="true">${dawnuriPaper()}</div>
+    <div class="home-support-activities">
+      <h3>새벽누리가 하는 일</h3>
+      <ul>
+        <li>학교와 지역 소식을 취재합니다.</li>
+        <li>청소년의 목소리를 기사로 전합니다.</li>
+        <li>신문을 발행하고 지난 지면을 모읍니다.</li>
+      </ul>
+    </div>
+    <span class="home-support-action" id="home-support-action">후원 안내 보기</span>
   </a>
 </aside></div><section class="archive-promo"><div class="archive-promo-copy"><span>ARCHIVE / PRINT EDITION</span><h2>한 장의 기록이<br>다음 세대의 이야기가 됩니다.</h2><p>새벽누리가 기록한 순간들을 신문 아카이브에서 만나보세요.</p><a href="/paper/">지난 신문 보기 ${icon('arrow',18)}</a></div>
 <div class="paper-deco" aria-hidden="true">
