@@ -790,56 +790,6 @@ a:focus-visible,button:focus-visible,input:focus-visible {outline:3px solid #2FA
 .home-support-banner .about-feature-orbit::after {
   inset: 12%;
 }
-.home-support-art {
-  display: grid;
-  place-items: center;
-  padding-block: .375rem .75rem;
-}
-.home-support-art .about-paper {
-  width: min(74%, 9rem);
-  min-height: 0;
-  aspect-ratio: 4 / 5;
-  padding: .85rem;
-  box-shadow: .7rem .8rem 0 rgba(3, 29, 47, .34);
-  transform: rotate(7deg);
-}
-.home-support-art .about-paper-brand {
-  gap: .4rem;
-  margin-bottom: .55rem;
-  padding-bottom: .4rem;
-  border-bottom-width: 2px;
-}
-.home-support-art .about-paper-brand img {
-  width: 1.6rem;
-  height: 1.6rem;
-}
-.home-support-art .about-paper-brand .about-paper-head {
-  font-size: clamp(1rem, 1.5vw, 1.125rem);
-  white-space: nowrap;
-}
-.home-support-art .about-paper-photo {
-  flex-shrink: 0;
-  height: auto;
-  aspect-ratio: 2.6;
-  margin-bottom: .5rem;
-}
-.home-support-art .about-paper-sun {
-  width: 25%;
-  height: auto;
-  aspect-ratio: 1;
-  top: 23%;
-}
-.home-support-art .about-paper-horizon {
-  height: 70%;
-  bottom: -31%;
-}
-.home-support-art .about-paper strong {
-  font-size: .8125rem;
-}
-.home-support-art .about-paper > span {
-  font-size: .375rem;
-  padding-top: .65rem;
-}
 .home-support-banner h2 {
   margin: 0 0 .625rem;
   font: 750 clamp(1.375rem, 2.2vw, 1.875rem)/1.32 'Paperlogy', 'Pretendard', sans-serif;
@@ -896,5 +846,4 @@ a:focus-visible,button:focus-visible,input:focus-visible {outline:3px solid #2FA
 @media (max-width: 760px) {
   .home .home-sidebar { display: block; }
   .home-sidebar-news { display: none; }
-  .home-support-art .about-paper { width: min(66%, 8.75rem); padding: .65rem; }
 }
