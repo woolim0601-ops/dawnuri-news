@@ -736,6 +736,33 @@ a:focus-visible,button:focus-visible,input:focus-visible {outline:3px solid #2FA
   align-self: stretch;
 }
 .support-page #support-status { scroll-margin-top: 26px; }
+.support-page .support-account {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: .65rem 1.25rem;
+  max-width: 38rem;
+  margin: 0 0 1.25rem;
+  padding: 1.25rem clamp(.875rem, 3vw, 1.75rem);
+  border: 1px solid #d5eaf3;
+  border-left: 3px solid var(--sea-teal);
+  background: #f1f9fc;
+}
+.support-page .support-account dt {
+  color: #506d80;
+  font-size: .9375rem;
+  font-weight: 650;
+}
+.support-page .support-account dd {
+  margin: 0;
+  color: var(--deep);
+  overflow-wrap: anywhere;
+}
+.support-page .support-account-number {
+  font-size: clamp(1.0625rem, 2.5vw, 1.375rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+}
 .support-page .support-section-heading {
   padding: 0;
   gap: 10px;
