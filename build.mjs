@@ -94,7 +94,6 @@ function home(){const featured=extras.slice(0,2),latest=articles.slice(0,6),more
       <h2 id="home-support-title">새벽누리를 후원해주세요!</h2>
       <p>청소년 기자들의 취재와 신문 발행을 이어갈 후원 계획을 살펴보세요.</p>
     </div>
-    <div class="home-support-art" aria-hidden="true">${dawnuriPaper()}</div>
     <div class="home-support-activities">
       <h3>새벽누리가 하는 일</h3>
       <ul>
