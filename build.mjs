@@ -98,9 +98,9 @@ function home(){const featured=extras.slice(0,2),latest=articles.slice(0,6),more
     <div class="home-support-activities">
       <h3>새벽누리가 하는 일</h3>
       <ul>
-        <li>학교와 지역 소식을 취재합니다.</li>
+        <li>청소년의 관점으로 취재합니다.</li>
+        <li>학교와 지역 소식을 보도합니다.</li>
         <li>청소년의 목소리를 기사로 전합니다.</li>
-        <li>신문을 발행하고 지난 지면을 모읍니다.</li>
       </ul>
     </div>
     <span class="home-support-action" id="home-support-action">후원 안내 보기</span>
