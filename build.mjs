@@ -130,13 +130,33 @@ function supportPage() {
         <h1 id="support-title">새벽누리 후원 안내</h1>
         <p>청소년 기자들이 취재한 학교와 지역의 이야기가<br>
         매달 새벽누리 신문으로 독자를 만날 수 있도록 함께해 주세요.</p>
-        <div class="about-feature-actions">
-          <a class="about-feature-cta" href="#support-status">후원회원 안내 보기 ${icon('arrow',19)}</a>
-          <a class="about-feature-link" href="/about/">새벽누리 소개 ${icon('chevron',16)}</a>
-        </div>
       </div>
       <div class="about-feature-art" aria-hidden="true">${dawnuriPaper()}</div>
-    </section><div id="support-status" class="support-member-guide" role="region" aria-labelledby="support-status-title"><h2 id="support-status-title" style="color:white;margin:0 0 18px;text-align:left">후원회원 안내</h2><ol style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;padding:0;margin:0 0 24px;list-style:none"><li style="border-top:1px solid #91c2cf;padding-top:12px;color:#e3f3f7"><strong style="display:block;color:#a5e8ef">1. 가입 신청</strong>후원회원 가입 양식을 작성해 주세요.</li><li style="border-top:1px solid #91c2cf;padding-top:12px;color:#e3f3f7"><strong style="display:block;color:#a5e8ef">2. 후원금 송금</strong>신청을 마치면 송금 안내가 열려요.</li><li style="border-top:1px solid #91c2cf;padding-top:12px;color:#e3f3f7"><strong style="display:block;color:#a5e8ef">3. 로그인</strong>입금 확인 후 발급받은 코드로 로그인하세요.</li></ol><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="about-feature-cta" style="background:#e4f5f8;color:#102744" href="https://dawnuri-pressroom.maskstage-festival-2026.workers.dev/supporters/signup">후원회원 가입 →</a><a class="about-feature-cta" style="color:white" href="https://dawnuri-pressroom.maskstage-festival-2026.workers.dev/supporters/login">후원회원 로그인 →</a></div></div></div><style>.support-page .about-feature-shell{background:radial-gradient(ellipse at 88% 46%,#60cfdc26,transparent 48%),linear-gradient(112deg,#102747 2%,#11476a 62%,#1b7594 100%);background-clip:content-box}.support-page .about-feature{background:transparent;padding-bottom:clamp(14px,3vw,40px)}.support-page .about-feature::after{content:none}.support-member-guide{padding:clamp(14px,2vw,24px) 6.2% clamp(28px,4vw,52px)}.support-member-guide .about-feature-cta{display:inline-flex;align-items:center;justify-content:center}.support-page .support-deposit-section{padding-top:28px}</style><section class="shell about-body support-deposit-section" aria-label="입금 안내"><div class="about-body-content">
+      <div class="about-feature-actions support-intro-actions">
+        <a class="about-feature-cta" href="#support-status">후원회원 안내 보기 ${icon('arrow',19)}</a>
+        <a class="about-feature-link" href="/about/">새벽누리 소개 ${icon('chevron',16)}</a>
+      </div>
+    </section><div id="support-status" class="support-member-guide" role="region" aria-labelledby="support-status-title"><h2 id="support-status-title" style="color:white;margin:0 0 18px;text-align:left">후원회원 안내</h2><ol style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;padding:0;margin:0 0 var(--support-guide-gap);list-style:none"><li style="border-top:1px solid #91c2cf;padding-top:12px;color:#e3f3f7"><strong style="display:block;color:#a5e8ef">1. 가입 신청</strong>후원회원 가입 양식을 작성해 주세요.</li><li style="border-top:1px solid #91c2cf;padding-top:12px;color:#e3f3f7"><strong style="display:block;color:#a5e8ef">2. 후원금 송금</strong>신청을 마치면 송금 안내가 열려요.</li><li style="border-top:1px solid #91c2cf;padding-top:12px;color:#e3f3f7"><strong style="display:block;color:#a5e8ef">3. 로그인</strong>입금 확인 후 발급받은 코드로 로그인하세요.</li></ol><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="about-feature-cta" style="background:#e4f5f8;color:#102744" href="https://dawnuri-pressroom.maskstage-festival-2026.workers.dev/supporters/signup">후원회원 가입 →</a><a class="about-feature-cta" style="color:white" href="https://dawnuri-pressroom.maskstage-festival-2026.workers.dev/supporters/login">후원회원 로그인 →</a></div></div></div><style>
+.support-page .about-feature-shell{--support-guide-gap:clamp(24px,3vw,36px);--support-inset:6.2%;background:radial-gradient(ellipse at 88% 46%,#60cfdc26,transparent 48%),linear-gradient(112deg,#102747 2%,#11476a 62%,#1b7594 100%);background-clip:content-box}
+.support-page .about-feature{background:transparent;grid-template-areas:"copy art" "actions art";grid-template-rows:1fr auto;row-gap:0;align-items:end;padding-inline:var(--support-inset);padding-bottom:calc(var(--support-guide-gap) / 2)}
+.support-page .about-feature::after{content:none}
+.support-page .about-feature-copy{grid-area:copy;align-self:end}
+.support-page .about-feature-art{grid-area:art;align-self:center}
+.support-page .support-intro-actions{grid-area:actions;align-self:end;margin-top:34px}
+.support-page .support-member-guide{padding:calc(var(--support-guide-gap) / 2) var(--support-inset) clamp(28px,4vw,52px)}
+.support-member-guide .about-feature-cta{display:inline-flex;align-items:center;justify-content:center}
+.support-page .support-deposit-section{padding-top:28px}
+@media(max-width:900px){.support-page .about-feature-shell{--support-inset:5%}}
+@media(max-width:660px){
+  .support-page .about-feature-shell{--support-inset:28px;--support-guide-gap:24px}
+  .support-page .about-feature{display:flex;flex-direction:column;align-items:stretch;gap:28px;min-height:0}
+  .support-page .about-feature-copy,.support-page .about-feature-art,.support-page .support-intro-actions{align-self:stretch}
+  .support-page .about-feature-art{min-height:0}
+  .support-page .about-feature-art .about-paper{transform:rotate(6deg)}
+  .support-page .support-intro-actions{margin-top:0}
+}
+@media(max-width:360px){.support-page .about-feature-shell{--support-inset:18px}}
+</style><section class="shell about-body support-deposit-section" aria-label="입금 안내"><div class="about-body-content">
       <p>접수는 이 안내를 게시하는 즉시 시작하며, 모금 상황에 따라 조기 마감될 수 있습니다.</p>
     </div>
   </section>
