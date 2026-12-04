@@ -141,7 +141,7 @@ function supportPage() {
   <section class="shell about-body" id="support-status" aria-labelledby="support-status-title">
     <div class="about-body-content">
       <h2 id="support-status-title">후원회원 안내</h2>
-      <p><a class="support-link" href="https://dawnuri-pressroom.maskstage-festival-2026.workers.dev/supporters/login">후원회원 로그인</a></p><p>처음 이용하신다면 <a href="https://dawnuri-pressroom.maskstage-festival-2026.workers.dev/supporters/signup">후원회원 가입</a>을 선택해 주세요.</p>
+      <div style="display:grid;gap:14px;justify-items:center;background:linear-gradient(125deg,#edf7fa,#f8fbfd);border:1px solid #cce2e9;border-top:3px solid #2799ad;border-radius:14px;padding:clamp(24px,4vw,42px);margin:24px auto"><p style="margin:0;color:#173653">가입 신청을 마치면 송금 안내를 확인할 수 있어요.</p><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px"><a style="display:inline-block;background:#102744;color:white;border-radius:8px;padding:10px 20px;font-weight:700" href="https://dawnuri-pressroom.maskstage-festival-2026.workers.dev/supporters/login">후원회원 로그인</a><a style="display:inline-block;background:white;color:#102744;border:1px solid #9ebfcc;border-radius:8px;padding:10px 20px;font-weight:700" href="https://dawnuri-pressroom.maskstage-festival-2026.workers.dev/supporters/signup">후원회원 가입</a></div></div>
       <p>접수는 이 안내를 게시하는 즉시 시작하며, 모금 상황에 따라 조기 마감될 수 있습니다.</p>
       ${site.contact_email ? `<div class="support-deposit-notice">
         <h3>입금 후 알려주세요</h3>
