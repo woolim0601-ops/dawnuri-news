@@ -1,0 +1,7 @@
+.member-panel { width:min(560px,calc(100% - 32px)); margin:48px auto; padding:clamp(20px,5vw,36px); border:1px solid #d2e2eb; border-radius:16px; background:#fff; color:#102747 }
+.member-panel form { display:grid; gap:12px; margin:24px 0 }
+.member-panel label:not(.member-check) { display:grid; gap:6px; font-weight:700 }
+.member-panel input:not([type=checkbox]) { width:100%; border:1px solid #8aa4b7; border-radius:8px; padding:10px; background:#fff; color:#102747; font:inherit }
+.member-panel button { justify-self:start; padding:10px 18px; border:0; border-radius:8px; background:#102747; color:#fff; font:inherit; cursor:pointer }
+.member-panel a, #member-archive-status a { color:#135a83; text-decoration:underline }
+#member-message:not(:empty), #member-archive-status:not(:empty) { background:#edf7fa; padding:12px; border-radius:8px }
