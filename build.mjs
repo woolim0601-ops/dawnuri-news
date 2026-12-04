@@ -138,12 +138,6 @@ function supportPage() {
       <div class="about-feature-art" aria-hidden="true">${dawnuriPaper()}</div>
     </section><div id="support-status" class="support-member-guide" role="region" aria-labelledby="support-status-title"><h2 id="support-status-title" style="color:white;margin:0 0 18px;text-align:left">후원회원 안내</h2><ol style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;padding:0;margin:0 0 24px;list-style:none"><li style="border-top:1px solid #91c2cf;padding-top:12px;color:#e3f3f7"><strong style="display:block;color:#a5e8ef">1. 가입 신청</strong>후원회원 가입 양식을 작성해 주세요.</li><li style="border-top:1px solid #91c2cf;padding-top:12px;color:#e3f3f7"><strong style="display:block;color:#a5e8ef">2. 후원금 송금</strong>신청을 마치면 송금 안내가 열려요.</li><li style="border-top:1px solid #91c2cf;padding-top:12px;color:#e3f3f7"><strong style="display:block;color:#a5e8ef">3. 로그인</strong>입금 확인 후 발급받은 코드로 로그인하세요.</li></ol><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="about-feature-cta" style="background:#e4f5f8;color:#102744" href="https://dawnuri-pressroom.maskstage-festival-2026.workers.dev/supporters/signup">후원회원 가입 →</a><a class="about-feature-cta" style="color:white" href="https://dawnuri-pressroom.maskstage-festival-2026.workers.dev/supporters/login">후원회원 로그인 →</a></div></div></div><style>.support-page .about-feature-shell{background:radial-gradient(ellipse at 88% 46%,#60cfdc26,transparent 48%),linear-gradient(112deg,#102747 2%,#11476a 62%,#1b7594 100%);background-clip:content-box}.support-page .about-feature{background:transparent}.support-page .about-feature::after{content:none}.support-member-guide{padding:clamp(28px,4vw,52px) 6.2%}.support-member-guide .about-feature-cta{display:inline-flex;align-items:center;justify-content:center}.support-page .support-deposit-section{padding-top:28px}</style><section class="shell about-body support-deposit-section" aria-label="입금 안내"><div class="about-body-content">
       <p>접수는 이 안내를 게시하는 즉시 시작하며, 모금 상황에 따라 조기 마감될 수 있습니다.</p>
-      ${site.contact_email ? `<div class="support-deposit-notice">
-        <h3>입금 후 알려주세요</h3>
-        <p>후원금을 보내신 뒤 입금자명·입금일·금액을 이메일로 알려주세요. 보내주신 내용은 입금 확인에 사용합니다.</p>
-        <p>정기이체는 첫 입금 때 알려주시고, 입금자명이 바뀌면 다시 알려주세요.</p>
-        <a href="mailto:${escape(site.contact_email)}?subject=${encodeURIComponent('새벽누리 후원 입금 확인')}">${escape(site.contact_email)}</a>
-      </div>` : ''}
     </div>
   </section>
   <section class="shell" aria-labelledby="support-plan-title">
