@@ -50,7 +50,7 @@ const message = document.querySelector('#member-message');
 const archiveStatus = document.querySelector('#member-archive-status');
 const profile = document.querySelector('#member-profile');
 const remittance = document.querySelector('#member-remittance');
-const navLinks = document.querySelectorAll('[data-member-nav]');
+const navLinks = document.querySelectorAll('[data-member-nav]'); const transferForm = document.querySelector('#transfer-plan'); if (transferForm) { const account = document.querySelector('#transfer-account'); const panel = transferForm.closest('.member-panel'); const accountTitle = element('h2', '1. 받을 계좌 확인'); const formTitle = element('h2', '2. 보낼 금액 기록'); account.before(accountTitle); account.style.cssText = 'background:#edf7fa;padding:14px;border-radius:8px;overflow-wrap:anywhere'; transferForm.before(formTitle); const hint = element('p', '은행 앱에 표시될 이름과 보낼 금액을 적어 주세요. 아래 버튼을 누르면 금액이 더해져요.'); formTitle.after(hint); transferForm.querySelector('[name=depositor]').placeholder = '예: 홍길동'; transferForm.querySelector('[name=amount]').placeholder = '예: 5000'; for (const button of transferForm.querySelectorAll('button[type=button]')) button.style.cssText = 'background:#edf7fa;color:#102747;padding:6px 10px'; transferForm.querySelector('button[type=submit]').textContent = '보낼 금액 저장'; transferForm.after(element('h2', '3. 입금 후 알려주세요')); const note = [...panel.querySelectorAll('p')].find(p => p.textContent.startsWith('입금 후 입금자명')); if (note) note.textContent = '은행 앱에서 이체한 뒤 입금자명·입금일·금액을 아래 이메일로 보내 주세요. 정기이체는 첫 입금 때와 입금자명이 바뀔 때 알려 주세요.'; }
 
 for (const form of document.querySelectorAll('[data-member-form]')) {
   form.addEventListener('submit', async event => {
@@ -81,7 +81,7 @@ async function initializeMembership() {
   const {member} = await memberRequest('session');
   if (member) for (const link of navLinks) {
     link.textContent = '마이페이지';
-    link.href = '/members/me/';
+    link.href = '/members/me/'; if (link.closest('.utility-right') && member.name) { const greeting = document.createElement('span'); greeting.textContent = member.name + '님 안녕하세요!'; greeting.style.cssText = 'color:#a5e8ef;overflow-wrap:anywhere'; link.after(greeting); }
   }
   if (archiveStatus) {
     if (!member) return showArchiveMessage(archiveStatus,'승인된 후원회원은 신문 PDF를 열람할 수 있어요.','후원회원 로그인','/members/login/');
