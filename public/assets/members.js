@@ -23,7 +23,7 @@ function element(tag, text, className) {
 }
 
 function showArchiveMessage(status, text, label, href) {
-  status.textContent = text;
+  status.textContent = text; if (href && status.id === 'member-archive-status') { const page = status.closest('.listing-page'); page.querySelector('.page-hero').hidden = true; status.classList.add('missing'); status.style.cssText = 'background:transparent'; status.replaceChildren(element('span', 'ARCHIVE / MEMBERS'), element('h1', '후원회원 전용 지면입니다'), element('p', text)); }
   if (!href) return;
   const link = element('a', label);
   link.href = href;
@@ -47,7 +47,7 @@ function showIssue(grid, issue) {
 }
 
 const message = document.querySelector('#member-message');
-const archiveStatus = document.querySelector('#member-archive-status');
+const archiveStatus = document.querySelector('#member-archive-status'); const signupForm = document.querySelector('[data-member-form=signup]'); if (signupForm) { const panel = signupForm.closest('.member-panel'); const heading = panel.querySelector('h1'); const banner = element('header', '', 'page-hero'); banner.style.cssText = 'background:linear-gradient(120deg,#102747,#17627b);color:white;border-radius:12px;padding:24px;margin-bottom:22px'; heading.before(banner); banner.append(heading, element('p', '계정을 만들면 송금 안내를 볼 수 있어요.')); heading.style.color = 'white'; banner.querySelector('p').style.color = '#e3f3f7'; }
 const profile = document.querySelector('#member-profile');
 const remittance = document.querySelector('#member-remittance');
 const navLinks = document.querySelectorAll('[data-member-nav]'); const transferForm = document.querySelector('#transfer-plan'); if (transferForm) { const account = document.querySelector('#transfer-account'); const panel = transferForm.closest('.member-panel'); const accountTitle = element('h2', '1. 받을 계좌 확인'); const formTitle = element('h2', '2. 보낼 금액 기록'); account.before(accountTitle); account.style.cssText = 'background:#edf7fa;padding:14px;border-radius:8px;overflow-wrap:anywhere'; transferForm.before(formTitle); const hint = element('p', '은행 앱에 표시될 이름과 보낼 금액을 적어 주세요. 아래 버튼을 누르면 금액이 더해져요.'); formTitle.after(hint); transferForm.querySelector('[name=depositor]').placeholder = '예: 홍길동'; transferForm.querySelector('[name=amount]').placeholder = '예: 5000'; for (const button of transferForm.querySelectorAll('button[type=button]')) button.style.cssText = 'background:#edf7fa;color:#102747;padding:6px 10px'; transferForm.querySelector('button[type=submit]').textContent = '보낼 금액 저장'; transferForm.after(element('h2', '3. 입금 후 알려주세요')); const note = [...panel.querySelectorAll('p')].find(p => p.textContent.startsWith('입금 후 입금자명')); if (note) note.textContent = '은행 앱에서 이체한 뒤 입금자명·입금일·금액을 아래 이메일로 보내 주세요. 정기이체는 첫 입금 때와 입금자명이 바뀔 때 알려 주세요.'; }
@@ -65,7 +65,7 @@ for (const form of document.querySelectorAll('[data-member-form]')) {
     if (route === 'withdraw') data.confirm = form.elements.confirm.checked;
     try {
       await memberRequest(route, data);
-      if (route === 'profile') message.textContent = '프로필을 저장했어요.';
+      if (route === 'profile') location.reload();
       else location.assign(({signup:'/members/remittance/',login:'/members/me/',
         password:'/members/login/'})[route] || '/');
     } catch (error) {
@@ -98,7 +98,7 @@ async function initializeMembership() {
       profile.querySelector('#member-email').textContent = member.email;
       profile.querySelector('#member-state').textContent = member.status === 'approved' ? '후원회원 승인 완료' : '승인 대기';
       profile.querySelector('#member-payment-link').hidden = member.status !== 'pending';
-      profile.hidden = false;
+      const card = element('div', '', 'reporter-card'); const avatar = element('div', '', 'reporter-card-photo'); avatar.style.cssText = 'display:grid;place-items:center;min-height:110px;background:linear-gradient(135deg,#e4f4f9,#c9e6ef);color:#175579;font-size:44px;font-weight:800'; avatar.setAttribute('aria-hidden','true'); avatar.textContent = Array.from(member.name || '새')[0]; const info = element('div'); info.style.padding = '18px'; info.append(element('h2', member.name), profile.querySelector('#member-email'), profile.querySelector('#member-state')); card.append(avatar,info); profile.prepend(card); profile.querySelector('[data-member-form=profile]').prepend(element('h2','프로필 수정')); profile.hidden = false;
     }
     if (remittance) {
       if (member.status !== 'pending') return location.replace('/members/me/');
