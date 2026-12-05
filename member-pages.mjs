@@ -4,12 +4,12 @@ const form = (action,body,label) => `<form method="post" action="/api/members/${
 const name = field('이름','name','text','maxlength="60" autocomplete="name"');
 const email = field('이메일','email','email','autocomplete="username"');
 const password = field('비밀번호','password','password','autocomplete="current-password"');
-const newPass = 'minlength="12" maxlength="128" autocomplete="new-password"';
+const newPass = 'minlength="8" maxlength="128" autocomplete="new-password"';
 const check = (key,label) => `<label class="member-check"><input name="${key}" type="checkbox" required> ${label}</label>`;
 
 export const memberPages = [
  ['login','후원회원 로그인',form('login',email+password,'로그인')+'<p><a href="/members/signup/">후원회원 가입</a></p>'],
- ['signup','후원회원 가입',form('signup',name+email+field('비밀번호 (12자 이상)','password','password',newPass)+
+ ['signup','후원회원 가입',form('signup',name+email+field('비밀번호 (8자 이상)','password','password',newPass)+
    field('입금자명','depositor','text','maxlength="60"')+
    field('송금 예정 금액 (원)','amount','number','min="1" max="1000000000"')+
    check('consent','<a href="/privacy/">개인정보처리방침</a>을 확인했고 후원회원 관리에 필요한 처리에 동의합니다.'),'가입 신청')+
