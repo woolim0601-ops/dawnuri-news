@@ -11,7 +11,7 @@ export const memberPages = [
  ['login','후원회원 로그인',form('login',email+password,'로그인')+'<p><a href="/members/signup/">후원회원 가입</a></p>'],
  ['signup','후원회원 가입',form('signup',name+email+field('비밀번호 (8자 이상)','password','password',newPass)+
    field('입금자명','depositor','text','maxlength="60"')+
-   field('송금 예정 금액 (원)','amount','number','min="1" max="1000000000"')+
+   '<label>송금 예정 금액<span style="position:relative;display:block"><input name="amount" type="number" min="1" max="1000000000" inputmode="numeric" style="padding-inline-end:68px" required><span aria-hidden="true" style="position:absolute;inset-inline-end:36px;top:50%;transform:translateY(-50%);pointer-events:none">원</span></span></label>'+
    check('consent','<a href="/privacy/">개인정보처리방침</a>을 확인했고 후원회원 관리에 필요한 처리에 동의합니다.'),'가입 신청')+
    '<p><a href="/members/login/">로그인으로 돌아가기</a></p>'],
  ['remittance','후원금 송금 안내',`<div id="member-remittance"></div><p>입금 후 입금자명·입금일·금액을 이메일로 알려주세요. 정기이체는 첫 입금 때와 입금자명이 바뀔 때 알려주세요.</p><p><a href="mailto:dawnuri.nw@gmail.com">dawnuri.nw@gmail.com</a></p><p><a href="/members/me/">마이페이지</a></p>`],
