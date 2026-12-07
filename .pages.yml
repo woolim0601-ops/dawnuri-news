@@ -139,8 +139,22 @@ content:
         required: true
         pattern: "^[a-z0-9-]+$"
       - name: role
-        label: 역할 (기자·편집장 등)
-        type: string
+        label: 기자 직급
+        type: select
+        options:
+          values:
+            - name: 수습기자
+              label: 수습기자
+            - name: 기자
+              label: 기자
+            - name: 부장기자
+              label: 부장기자
+            - name: 사무국장
+              label: 사무국장
+            - name: 취재장
+              label: 취재장
+            - name: 편집장
+              label: 편집장
       - name: beat
         label: 담당 분야 (사회·스포츠 등)
         type: string
@@ -216,3 +230,4 @@ content:
       - name: site_url
         label: 정식 사이트 주소 (개설 후)
         type: string
+

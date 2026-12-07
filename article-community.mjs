@@ -1,0 +1,12 @@
+const roles = ['수습기자','기자','부장기자','사무국장','취재장','편집장'];
+// Never assign permissions or change private reporter accounts here.
+export function reporterRole(value){const r=String(value||'').trim();return roles.includes(r)?r:r||'기자';}
+export function articleCommunity(a, reporter, esc, safeURL){
+  const name=esc(reporter?.display_name||a.author||'새벽누리 편집부');
+  const photo=reporter?.photo&&safeURL(reporter.photo)?`<img src="${esc(safeURL(reporter.photo))}" alt="" loading="lazy">`:`<span aria-hidden="true">${esc(String(reporter?.display_name||a.author||'새벽누리').slice(0,1))}</span>`;
+  const reporterLink=reporter?`/reporter/${encodeURIComponent(reporter.slug)}/`:'/reporters/';
+  return `<section class="dn-community" data-community-slug="${esc(a.slug)}" aria-label="기사 반응과 댓글">
+  <div class="dn-reaction-panel"><h2>이 기사를 어떻게 읽으셨나요?</h2><p class="dn-sub">기사에 대한 의견을 남겨 주세요.</p><div class="dn-reactions">${[['like','좋아요','👍'],['dislike','싫어요','👎'],['agree','공감해요','💬'],['sad','슬퍼요','😢'],['surprised','놀랐어요','😮']].map(([key,label,emoji])=>`<button disabled type="button" data-dn-reaction="${key}" aria-pressed="false"><span aria-hidden="true">${emoji}</span><span>${label}</span><b data-dn-count="${key}">—</b></button>`).join('')}</div><p class="dn-status" data-dn-status role="status">독자 참여 기능 연결 확인 중</p></div>
+  <div class="dn-after-read"><section class="dn-reporter"><div class="dn-avatar">${photo}</div><div><small>이 기사를 작성한 사람</small><h3>${name}${reporter?` <span>${esc(reporterRole(reporter.role))}</span>`:''}</h3>${reporter?.bio?`<p>${esc(reporter.bio)}</p>`:''}<a href="${reporterLink}">${reporter?'기자 소개 및 작성 기사 보기':'기자 소개 보기'} →</a></div></section><section class="dn-support"><small>SUPPORT DAWNURI</small><h3>청소년의 목소리를 함께 지켜 주세요.</h3><p>새벽누리의 취재와 신문 제작을 후원할 수 있습니다.</p><a href="/support/">새벽누리 후원하기 →</a></section></div>
+  <div class="dn-comments"><h2>댓글 <span data-dn-comment-count>—</span></h2><p class="dn-sub">서로 존중하는 댓글을 남겨 주세요. 댓글은 즉시 공개되며, 이름·학교·연락처 등 개인정보는 작성하지 마세요. 작성한 브라우저에서 수정·삭제할 수 있습니다.</p><form data-dn-comment-form><label for="dn-comment-body">댓글 내용</label><textarea id="dn-comment-body" name="body" maxlength="500" rows="4" required disabled placeholder="기사에 대한 의견을 남겨 주세요."></textarea><div class="dn-comment-actions"><span>최대 500자 · 익명 게시 · 즉시 공개</span><button disabled type="submit">댓글 등록</button></div></form><div data-dn-comments aria-live="polite"></div></div></section>`;
+}
