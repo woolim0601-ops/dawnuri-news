@@ -941,3 +941,140 @@ a:focus-visible,button:focus-visible,input:focus-visible {outline:3px solid #2FA
   .listing-page .news-card--tile h3{font-size:17px}
   .listing-page .news-card--tile p{display:-webkit-box;font-size:12px}
 }
+
+/* Home lead stories: use real photos only, and switch to four text stories
+   when the editor's pick has no image. */
+.lead-aside .side-top--text{
+  min-height:0;
+  padding:14px 0 24px;
+}
+.lead-aside .side-top--text:last-child{
+  padding:14px 0 0;
+}
+.side-top--text .story-index{
+  position:static;
+  float:right;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:32px;
+  min-height:26px;
+  margin:0 0 8px 12px;
+}
+.side-top--text h3{font-size:19px}
+.side-top--text p{max-width:42rem}
+
+.lead-grid--text{display:block}
+.lead-text-section{min-width:0}
+.lead-label--text{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:42px;
+  border-bottom:2px solid var(--deep);
+}
+.lead-label--text>span{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+}
+.lead-label--text i{font-style:normal}
+.lead-label--text strong{
+  flex:none;
+  color:#8fa2ad;
+  font:600 11px/1.2 Georgia,serif;
+  letter-spacing:.1em;
+}
+.lead-text-list{
+  display:grid;
+  grid-template-columns:minmax(0,1.22fr) repeat(3,minmax(0,1fr));
+  border-bottom:1px solid var(--line);
+}
+.lead-text-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:310px;
+  padding:27px 24px 25px;
+  border-right:1px solid var(--line);
+  color:var(--ink);
+  transition:background-color .18s ease,transform .18s ease;
+}
+.lead-text-card:last-child{border-right:0}
+.lead-text-card:hover,.lead-text-card:focus-visible{
+  background:#f1f8fb;
+  transform:translateY(-2px);
+}
+.lead-text-number{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  align-self:flex-start;
+  min-width:36px;
+  height:29px;
+  margin-bottom:27px;
+  background:var(--deep);
+  color:#fff;
+  font:700 12px/1 Georgia,serif;
+  letter-spacing:.1em;
+}
+.lead-text-card .eyebrow{margin-bottom:12px}
+.lead-text-card h1,.lead-text-card h3{
+  margin:0 0 13px;
+  color:var(--ink);
+  font:750 clamp(19px,1.45vw,25px)/1.5 'Paperlogy',var(--editorial-serif);
+  letter-spacing:-.048em;
+  word-break:keep-all;
+}
+.lead-text-card--primary h1{font-size:clamp(24px,1.9vw,32px)}
+.lead-text-card p{
+  display:-webkit-box;
+  overflow:hidden;
+  margin:0;
+  color:#657c8b;
+  font-size:13px;
+  line-height:1.75;
+  word-break:keep-all;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:4;
+}
+.lead-text-meta{
+  margin-top:auto;
+  padding-top:22px;
+  color:#7890a0;
+  font-size:11px;
+}
+.lead-text-card--primary{background:var(--deep);color:#fff}
+.lead-text-card--primary:hover,.lead-text-card--primary:focus-visible{background:#16385c}
+.lead-text-card--primary .lead-text-number{background:#fff;color:var(--deep)}
+.lead-text-card--primary .eyebrow{color:#9de5e9}
+.lead-text-card--primary .eyebrow i{background:#9de5e9}
+.lead-text-card--primary h1{color:#fff}
+.lead-text-card--primary p{color:#d8e8f2}
+.lead-text-card--primary .lead-text-meta{color:#a9c5d7}
+
+@media(max-width:1100px){
+  .lead-text-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lead-text-card{min-height:255px}
+  .lead-text-card:nth-child(2n){border-right:0}
+  .lead-text-card:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media(max-width:760px){
+  .lead-label--text{height:auto;min-height:42px}
+  .lead-label--text i{display:none}
+  .lead-text-card{min-height:230px;padding:23px 20px}
+  .lead-text-card h1,.lead-text-card h3{font-size:21px}
+  .lead-text-card--primary h1{font-size:25px}
+  .lead-aside .side-top--text{padding:15px 0}
+}
+@media(max-width:560px){
+  .lead-text-list{grid-template-columns:1fr}
+  .lead-text-card{min-height:0;border-right:0;border-bottom:1px solid var(--line)}
+  .lead-text-card:last-child{border-bottom:0}
+  .lead-text-card:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .lead-text-number{margin-bottom:19px}
+  .lead-text-meta{margin-top:18px;padding-top:0}
+}
+
