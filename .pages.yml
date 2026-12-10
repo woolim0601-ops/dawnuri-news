@@ -44,8 +44,8 @@ content:
           values:
             - name: society
               label: 사회
-            - name: economy
-              label: 경제
+            - name: politics
+              label: 정치
             - name: sports
               label: 스포츠
             - name: culture
@@ -114,6 +114,56 @@ content:
         default: false
       - name: body
         label: 기사 본문
+        type: rich-text
+        required: true
+        options:
+          format: markdown
+          media: photos
+  - name: notices
+    label: 공지사항
+    type: collection
+    path: content/notices
+    format: json
+    filename: "{fields.slug}.json"
+    view:
+      fields: [title, date, status]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: slug
+        label: 공지 주소 (영문·숫자·하이픈)
+        type: string
+        pattern: "^[a-z0-9-]+$"
+        required: true
+      - name: date
+        label: 게시일
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: status
+        label: 공개 상태
+        type: select
+        required: true
+        default: draft
+        options:
+          values:
+            - name: draft
+              label: 사이트에 표시 안 함
+            - name: published
+              label: 공개
+      - name: summary
+        label: 공지 요약
+        type: text
+      - name: body
+        label: 공지 본문
         type: rich-text
         required: true
         options:
