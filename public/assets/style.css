@@ -1078,3 +1078,36 @@ a:focus-visible,button:focus-visible,input:focus-visible {outline:3px solid #2FA
   .lead-text-meta{margin-top:18px;padding-top:0}
 }
 
+.lead-pick-label {
+  border-inline-start: 1px solid currentColor;
+  padding-inline-start: 8px;
+  color: var(--muted);
+  font-size: .95em;
+  letter-spacing: 0;
+}
+.lead-text-card--primary .lead-pick-label { color: #d8e8f2; }
+
+.about-recruitment { border-top: 0; margin-bottom: 0; }
+.notices-page { max-width: 1040px; }
+.notice-list { margin: 0; padding: 0; list-style: none; }
+.notice-list > li { border-bottom: 1px solid var(--line); }
+.notice-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding: 24px 0;
+}
+.notice-link h2 {
+  margin: 0;
+  font: 750 clamp(18px, 2.5vw, 24px)/1.4 var(--editorial-serif);
+}
+.notice-link p { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+.notice-link time { flex-shrink: 0; font-size: 14px; color: var(--muted); }
+.notice-link:focus-visible { outline: 2px solid var(--sea-blue); outline-offset: 4px; }
+.notice-prose { max-width: 760px; margin: 0 0 32px; }
+
+@media (max-width: 600px) {
+  .notice-link { align-items: flex-start; flex-direction: column; gap: 8px; }
+}
+

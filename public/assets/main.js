@@ -1,40 +1,23 @@
 (() => {
-  const homePickNode=document.getElementById('home-pick-data');
-  if(homePickNode){
-    let items=[];
-    try{items=JSON.parse(homePickNode.textContent||'[]').filter(article=>article.category!=='sports')}catch{}
-    if(items.length){
-      const shuffle=values=>{const copy=[...values];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy};
-      document.querySelectorAll('.cat-strip .strip-list').forEach(list=>{const cards=shuffle(Array.from(list.children));cards.forEach((card,index)=>{if(index>=3){card.remove();return}list.append(card);if(!card.querySelector('.cover-wrap .cover-image')){card.querySelector('.cover-wrap')?.remove();const copy=card.querySelector('.news-card-copy');const title=copy?.querySelector('h3');if(copy&&title){copy.replaceChildren(title);card.style.display='block'}}})});
-      const chosen=shuffle(items)[0];
-      const categories={society:'사회',economy:'경제',sports:'스포츠',culture:'문화',world:'국제',local:'지역',education:'교육·청소년',feature:'기획'};
-      const categoryNode=article=>{const el=document.createElement('span');el.className='eyebrow';const dot=document.createElement('i');dot.setAttribute('aria-hidden','true');el.append(dot,document.createTextNode(categories[article.category]||article.category||''));return el};
-      const hasCover=article=>{const src=String(article.cover||'');return !!(src&&/^(https?:\/\/|\/(?!\/))/i.test(src)&&!/[<>"']/.test(src))};
-      const coverNode=(article,className='')=>{if(!hasCover(article))return null;const wrap=document.createElement('div');wrap.className=`cover-wrap ${className}`.trim();const img=document.createElement('img');img.className='cover-image';img.src=String(article.cover);img.alt=article.cover_alt||`${article.title}${article.demo?' - 시연용 표지 일러스트':' - 기사 대표 이미지'}`;img.loading='lazy';wrap.append(img);return wrap};
-      const leadLabel=(side=false,count='')=>{const label=document.createElement('div');label.className=side?'lead-label lead-label--side':'lead-label';if(side){label.append(document.createTextNode('주목할 기사 '));const total=document.createElement('span');total.textContent=count;label.append(total)}else{const badge=document.createElement('span');badge.className='red-label';badge.textContent="EDITOR'S PICK";label.append(badge,document.createTextNode('새벽누리가 전하는 오늘의 이야기'))}return label};
-      const articleLink=article=>{const link=document.createElement('a');link.href=`/article/${encodeURIComponent(article.slug)}/`;return link};
-      const appendStory=(link,article,{titleTag='h3',metaClass='',withMeta=false}={})=>{link.append(categoryNode(article));const title=document.createElement(titleTag);title.textContent=article.title||'';link.append(title);const summary=document.createElement('p');summary.textContent=article.summary||'';link.append(summary);if(withMeta){const meta=document.createElement('span');meta.className=metaClass;meta.textContent=`${article.dateLabel||''} · ${article.author||'새벽누리 편집부'}`;link.append(meta)}};
-      const leadGrid=document.querySelector('.lead-grid');
-      if(leadGrid&&hasCover(chosen)){
-        leadGrid.className='lead-grid';
-        const main=document.createElement('section');main.className='lead-main';main.append(leadLabel());
-        const hero=articleLink(chosen);hero.className='hero-article';hero.append(coverNode(chosen,'hero-cover'));
-        const copy=document.createElement('div');copy.className='hero-copy';appendStory(copy,chosen,{titleTag:'h1'});const meta=document.createElement('div');meta.className='hero-meta';meta.textContent=`${chosen.dateLabel||''} · ${chosen.author||'새벽누리 편집부'}`;copy.append(meta);hero.append(copy);main.append(hero);
-        const sideArticles=shuffle(items.filter(article=>article.slug!==chosen.slug)).slice(0,2);
-        const aside=document.createElement('aside');aside.className='lead-aside';aside.append(leadLabel(true,`01 / ${String(sideArticles.length).padStart(2,'0')}`));
-        sideArticles.forEach((article,index)=>{const link=articleLink(article);link.className=`side-top${hasCover(article)?'':' side-top--text'}`;const image=coverNode(article);if(image)link.append(image);const number=document.createElement('span');number.className='story-index';number.textContent=String(index+1).padStart(2,'0');link.append(number);appendStory(link,article);aside.append(link)});
-        leadGrid.replaceChildren(main,aside);
-      }else if(leadGrid){
-        const picks=[chosen,...shuffle(items.filter(article=>article.slug!==chosen.slug)).slice(0,3)];
-        leadGrid.className='lead-grid lead-grid--text';
-        const section=document.createElement('section');section.className='lead-text-section';
-        const label=document.createElement('div');label.className='lead-label lead-label--text';const left=document.createElement('span');const badge=document.createElement('b');badge.className='red-label';badge.textContent="EDITOR'S PICK";const description=document.createElement('i');description.textContent='새벽누리가 전하는 오늘의 이야기';left.append(badge,description);const count=document.createElement('strong');count.textContent=`01 / ${String(picks.length).padStart(2,'0')}`;label.append(left,count);
-        const list=document.createElement('div');list.className='lead-text-list';
-        picks.forEach((article,index)=>{const link=articleLink(article);link.className=`lead-text-card${index===0?' lead-text-card--primary':''}`;const number=document.createElement('span');number.className='lead-text-number';number.textContent=String(index+1).padStart(2,'0');link.append(number);appendStory(link,article,{titleTag:index===0?'h1':'h3',metaClass:'lead-text-meta',withMeta:true});list.append(link)});
-        section.append(label,list);leadGrid.replaceChildren(section);
+  document.querySelectorAll('.cat-strip .strip-list').forEach(list => {
+    const cards = Array.from(list.children);
+    for (let i = cards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
+    const visible = cards.slice(0, 3);
+    list.replaceChildren(...visible);
+    for (const card of visible) {
+      if (card.querySelector('.cover-wrap .cover-image')) continue;
+      card.querySelector('.cover-wrap')?.remove();
+      const copy = card.querySelector('.news-card-copy');
+      const title = copy?.querySelector('h3');
+      if (title) {
+        copy.replaceChildren(title);
+        card.style.display = 'block';
       }
     }
-  }
+  });
   const menu=document.querySelector('[data-menu]'),nav=document.querySelector('#main-nav');
   if(menu&&nav)menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
   const modal=document.getElementById('search-modal');let prevFocus;
@@ -43,7 +26,7 @@
   document.querySelectorAll('[data-close-search]').forEach(el=>el.addEventListener('click',()=>toggle(false)));
   document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
   document.querySelectorAll('[data-copy-link], [data-share]').forEach(b=>b.addEventListener('click',async()=>{const url=location.href;try{if(b.matches('[data-share]')&&navigator.share){await navigator.share({title:b.dataset.shareTitle||document.title,url});return}await navigator.clipboard.writeText(url);const before=b.innerHTML;b.textContent='링크 복사 완료';setTimeout(()=>b.innerHTML=before,1500)}catch{}}));
-  const dataNode=document.getElementById('search-data');if(dataNode){const news=JSON.parse(dataNode.textContent);const results=document.getElementById('search-results'),count=document.getElementById('search-count'),query=document.getElementById('query'),form=document.getElementById('full-search');const params=new URLSearchParams(location.search);query.value=params.get('q')||'';let current='all';const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const labels={school:'학교',local:'지역',society:'사회',culture:'문화',feature:'기획',economy:'경제',sports:'스포츠',world:'국제',education:'교육·청소년'};
+  const dataNode=document.getElementById('search-data');if(dataNode){const news=JSON.parse(dataNode.textContent);const results=document.getElementById('search-results'),count=document.getElementById('search-count'),query=document.getElementById('query'),form=document.getElementById('full-search');const params=new URLSearchParams(location.search);query.value=params.get('q')||'';let current='all';const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const labels=Object.fromEntries(Array.from(document.querySelectorAll('.search-filters [data-category]'), button => [button.dataset.category, button.textContent.trim()]));
     function draw(){const q=query.value.trim().toLocaleLowerCase('ko-KR');const filtered=news.filter(x=>(current==='all'||x.category===current)&&[x.title,x.summary,x.author,labels[x.category]].join(' ').toLocaleLowerCase('ko-KR').includes(q));count.innerHTML=`<b>${q?`‘${esc(query.value.trim())}’ 검색 결과`:'전체 기사'} · ${filtered.length}건</b><span>최신순</span>`;results.innerHTML=filtered.length?filtered.map(x=>`<a class="news-card news-card--tile" href="${encodeURI(x.href)}"><div class="cover-wrap">${x.cover?`<img class="cover-image" src="${esc(x.cover)}" alt="시연용 일러스트" loading="lazy">`:''}</div><div class="news-card-copy"><span class="eyebrow"><i></i>${esc(labels[x.category])}</span><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p><div class="news-meta">${esc(x.author)} · ${esc(x.date)}</div></div></a>`).join(''):'<p class="empty-state">검색 결과가 없습니다. 다른 검색어로 다시 찾아보세요.</p>'}
     form.addEventListener('submit',e=>{e.preventDefault();history.replaceState(null,'','/search/'+(query.value.trim()?`?q=${encodeURIComponent(query.value.trim())}`:''));draw()});document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.category;document.querySelectorAll('[data-category]').forEach(x=>x.classList.toggle('active',x===b));draw()}));draw();
   }
