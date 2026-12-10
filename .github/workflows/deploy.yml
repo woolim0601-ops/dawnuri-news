@@ -3,6 +3,8 @@ name: Deploy Dawnuri News
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '23 */2 * * *'
   workflow_dispatch:
 
 permissions:
@@ -25,6 +27,8 @@ jobs:
         with:
           node-version: '22'
       - name: Build news pages
+        env:
+          DAWNURI_VIEWS_API_URL: https://dawnuri-community.maskstage-festival-2026.workers.dev
         run: npm run build
       - name: Adjust links for the GitHub Pages project URL
         env:
