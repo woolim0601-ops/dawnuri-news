@@ -53,7 +53,7 @@ const notices = fs.existsSync(noticesDir) ? fs.readdirSync(noticesDir)
   .map(file => readJSON(path.join(noticesDir, file)))
   .filter(notice => notice.status === 'published' && /^[a-z0-9-]+$/.test(notice.slug || '') &&
     notice.title && notice.body && /^\d{4}-\d{2}-\d{2}$/.test(notice.date || ''))
-  .sort((a, b) => b.date.localeCompare(a.date)) : [];
+  .sort((a, b) => b.date.localeCompare(a.date) || String(b.updated_at || '').localeCompare(String(a.updated_at || ''))) : [];
 const noticeURL = notice => `/notices/${notice.slug}/`;
 const recruitmentNotice = notices.find(notice => notice.slug === 'reporter-recruitment');
 const demo=articles.some(x=>x.demo);
@@ -209,7 +209,7 @@ function home(picks){const latest=articles.slice(0,6),more=editorialArticles.sli
   <b>청소년의 오늘을<br>기록합니다.</b>
   <i>NEWSPAPER ARCHIVE</i>
 </div>
-</section><div class="spotlight">${catSpot}</div></div>`,{current:'all',canonical:'/',isHome:true,jsonLd:publisherGraph()})}
+</section><div class="spotlight">${catSpot}</div>${homeNoticeDialog()}</div>`,{current:'all',canonical:'/',isHome:true,jsonLd:publisherGraph()})}
 function nowText(){return new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long',timeZone:'Asia/Seoul'}).format(new Date())}
 function articlePage(a){const related=articles.filter(x=>x.slug!==a.slug&&(x.category===a.category)).slice(0,3);if(related.length<3)related.push(...articles.filter(x=>x.slug!==a.slug&&!related.some(y=>y.slug===x.slug)).slice(0,3-related.length));return shell(`<div class="shell article-shell"><div class="breadcrumb"><a href="/">홈</a>${icon('chevron',13)}<a href="/category/${a.category}/">${escape(cats[a.category])}</a>${icon('chevron',13)}<span>기사 읽기</span></div><header class="article-title-area">${section(a.category)}<h1>${escape(a.title)}</h1><p class="article-deck">${escape(a.summary)}</p><div class="article-byline"><div><span class="author-avatar">SN</span><div><strong>${byline(a)}</strong><span>${articleDateDisplay(a)}</span><span data-community-views>조회수 —</span></div></div><button type="button" class="share-article" data-share data-share-title="${escape(a.title)}">${icon('share',17)} 공유하기</button></div>${a.demo?'<div class="article-demo-notice">시연용 기사입니다. 실제 취재를 통해 검증한 원고로 교체해 주세요.</div>':''}</header><div class="article-layout"><article class="article-main">${a.cover&&safeURL(a.cover)?cover(a,'article-cover'):''}${a.cover&&safeURL(a.cover)&&(a.cover_caption||a.cover_credit||a.demo)?`<p class="caption-img">${escape(a.cover_caption||(a.demo?'시연용 일러스트':''))}${a.cover_credit?` <span class="photo-credit">ⓒ ${escape(a.cover_credit)}</span>`:''}</p>`:''}<div class="article-prose">${markdown(a.body)}</div><div class="article-end"><span>ⓒ 새벽누리</span><button type="button" data-copy-link>기사 링크 복사 ${icon('share',15)}</button></div>${articleCommunity(a,assignedReporter(a),escape,safeURL)}<div class="back-news"><a href="/category/${a.category}/">${icon('arrow',16)} ${escape(cats[a.category])} 기사 더 보기</a></div></article><aside class="article-sidebar"><div class="article-sidebar-sticky"><div class="sidebar-title"><span>RELATED NEWS</span><h3>함께 읽으면 좋은 기사</h3></div>${related.map((x,i)=>`<a class="related-item" href="${aURL(x)}"><b>${String(i+1).padStart(2,'0')}</b><div>${section(x.category)}<h4>${escape(x.title)}</h4></div></a>`).join('')}<div class="related-about"><strong>새벽누리</strong><p>청소년의 시선으로<br>세상의 변화를 기록합니다.</p><a href="/about/">소개 보기 ${icon('arrow',14)}</a></div></div></aside></div></div>`,{title:a.title,current:a.category,description:a.summary,ogImage:a.cover,canonical:aURL(a),jsonLd:a.demo?null:articleSchema(a)})}
 function categoryPage(k){const arr=articles.filter(x=>x.category===k);return shell(`<div class="shell listing-page"><div class="page-hero"><span>NEWS / ${k.toUpperCase()}</span><h1>${escape(cats[k])}</h1><p>${{society:'사회 현안을 사실과 다양한 관점으로 전합니다',politics:'정부와 국회, 지방의회의 결정이 우리 삶에 미치는 영향을 살펴봅니다',sports:'스포츠 현장의 열정을 기록합니다',culture:'문화와 예술의 새로운 시선을 소개합니다',world:'세계 곳곳의 주요 소식을 전합니다',local:'우리 곁의 지역 현장을 기록합니다',education:'교육과 청소년의 다양한 목소리를 전합니다',feature:'한 걸음 더 깊이 들여다보는 기획 이야기'}[k]}</p></div><div class="listing-toolbar"><b>${arr.length}개의 기사</b><span>최신순</span></div><div class="listing-grid">${arr.map(a=>articleCard(a,'tile')).join('')||'<p class="empty-state">아직 등록된 기사가 없습니다.</p>'}</div></div>`,{title:`${cats[k]} 뉴스`,current:k})}
@@ -304,8 +304,10 @@ function aboutRecruitment() {
 }
 
 function noticeIndex() {
-  const items = notices.map(notice => `<li><a class="notice-link" href="${noticeURL(notice)}">
-    <div><h2>${escape(notice.title)}</h2>${notice.summary ? `<p>${escape(notice.summary)}</p>` : ''}</div>
+  const ordered = [...notices].sort((a, b) => Number(b.important === true) - Number(a.important === true));
+  const items = ordered.map(notice => `<li><a class="notice-link" href="${noticeURL(notice)}">
+    <div>${notice.important === true ? '<span class="notice-priority">중요 공지</span>' : ''}
+    <h2>${escape(notice.title)}</h2>${notice.summary ? `<p>${escape(notice.summary)}</p>` : ''}</div>
     <time datetime="${notice.date}">${fmtDate(notice.date)}</time>
   </a></li>`).join('');
   return shell(`<div class="shell listing-page notices-page">
@@ -317,12 +319,27 @@ function noticeIndex() {
 function noticePage(notice) {
   return shell(`<article class="shell listing-page notices-page">
     <div class="breadcrumb"><a href="/notices/">공지사항</a>${icon('chevron', 13)}<span>공지 상세</span></div>
-    <header class="page-hero"><h1>${escape(notice.title)}</h1>
+    <header class="page-hero">${notice.important === true ? '<span>중요 공지</span>' : ''}<h1>${escape(notice.title)}</h1>
       <p><time datetime="${notice.date}">${fmtDate(notice.date)}</time></p>
     </header>
     <div class="article-prose notice-prose">${markdown(notice.body)}</div>
     <a class="more-link" href="/notices/">공지사항 목록 ${icon('arrow', 16)}</a>
   </article>`, { title: notice.title, current: 'notices', description: notice.summary, canonical: noticeURL(notice) });
+}
+
+function homeNoticeDialog() {
+  const notice = notices.find(item => item.important === true);
+  if (!notice) return '';
+  const version = createHash('sha256').update(JSON.stringify(notice)).digest('hex').slice(0, 16);
+  return `<dialog class="home-notice" data-notice-version="${version}" aria-labelledby="home-notice-title"${notice.summary ? ' aria-describedby="home-notice-summary"' : ''}>
+    <span class="notice-priority">중요 공지</span>
+    <h2 id="home-notice-title">${escape(notice.title)}</h2>
+    ${notice.summary ? `<p id="home-notice-summary">${escape(notice.summary)}</p>` : ''}
+    <div class="home-notice-actions">
+      <a href="${noticeURL(notice)}" data-notice-link>공지 읽기 ${icon('arrow', 16)}</a>
+      <form method="dialog"><button type="submit" autofocus>닫기</button></form>
+    </div>
+  </dialog>`;
 }
 
 function notfound(){return shell(`<div class="shell missing"><span>404 / PAGE NOT FOUND</span><h1>요청한 페이지를<br>찾지 못했어요.</h1><p>주소를 확인하거나 새벽누리 메인으로 돌아가 주세요.</p><a href="/">홈으로 돌아가기 ${icon('arrow',16)}</a></div>`,{title:'페이지를 찾을 수 없습니다'})}
