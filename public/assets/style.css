@@ -1107,6 +1107,49 @@ a:focus-visible,button:focus-visible,input:focus-visible {outline:3px solid #2FA
 .notice-link:focus-visible { outline: 2px solid var(--sea-blue); outline-offset: 4px; }
 .notice-prose { max-width: 760px; margin: 0 0 32px; }
 
+.notice-priority {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: #e7f4f9;
+  color: #155681;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.home-notice {
+  width: min(480px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: clamp(20px, 6vw, 34px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--sea-teal);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 22px 60px #0f274740;
+}
+.home-notice::backdrop { background: #0f2747a6; }
+.home-notice h2 { margin: 8px 0 12px; font: 800 clamp(21px, 5vw, 28px)/1.4 var(--editorial-serif); }
+.home-notice p { margin: 0; color: var(--muted); line-height: 1.7; }
+.home-notice-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.home-notice-actions form { margin: 0; }
+.home-notice-actions :is(a, button) {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--deep);
+  border-radius: 5px;
+  font: inherit;
+  font-weight: 700;
+}
+.home-notice-actions a { background: var(--deep); color: #fff; }
+.home-notice-actions button { background: transparent; color: var(--deep); cursor: pointer; }
+.home-notice-actions :is(a, button):focus-visible { outline: 3px solid var(--sea-blue); outline-offset: 3px; }
+
 @media (max-width: 600px) {
   .notice-link { align-items: flex-start; flex-direction: column; gap: 8px; }
 }

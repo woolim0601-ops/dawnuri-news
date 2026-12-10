@@ -1,4 +1,19 @@
 (() => {
+  const notice = document.querySelector('dialog[data-notice-version]');
+  if (typeof notice?.showModal === 'function') {
+    const dismissalKey = `dawnuri:notice:${notice.dataset.noticeVersion}`;
+    const dismiss = () => {
+      try { sessionStorage.setItem(dismissalKey, '1'); } catch {}
+    };
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem(dismissalKey) === '1'; } catch {}
+    if (!dismissed) {
+      notice.addEventListener('close', dismiss, { once: true });
+      notice.querySelector('[data-notice-link]')?.addEventListener('click', dismiss);
+      notice.showModal();
+    }
+  }
+
   document.querySelectorAll('.cat-strip .strip-list').forEach(list => {
     const cards = Array.from(list.children);
     for (let i = cards.length - 1; i > 0; i--) {
