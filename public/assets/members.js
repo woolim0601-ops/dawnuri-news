@@ -84,7 +84,7 @@ async function initializeMembership() {
     link.href = '/members/me/'; if (link.closest('.utility-right') && member.name) { const greeting = document.createElement('span'); greeting.textContent = member.name + '님 안녕하세요!'; greeting.style.cssText = 'color:#a5e8ef;overflow-wrap:anywhere'; link.after(greeting); }
   }
   if (archiveStatus) {
-    if (!member) return showArchiveMessage(archiveStatus,'승인된 후원회원은 신문 PDF를 열람할 수 있어요.','후원회원 로그인','/members/login/');
+    if (!member) return showArchiveMessage(archiveStatus,'승인된 후원회원은 신문 PDF를 열람할 수 있어요.','후원회원','/members/login/');
     if (member.status !== 'approved') return showArchiveMessage(archiveStatus,'입금 확인과 승인이 끝나면 지면을 볼 수 있어요.','마이페이지','/members/me/');
     const {issues} = await memberRequest('issues');
     if (!issues.length) showArchiveMessage(archiveStatus,'아직 등록된 지면이 없어요.');
