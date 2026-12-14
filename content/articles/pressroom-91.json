@@ -1,0 +1,20 @@
+{
+  "title": "과학뉴스",
+  "slug": "pressroom-91",
+  "category": "society",
+  "author": "박부용 기자",
+  "reporter_slug": "dawnuri-buyung",
+  "date": "2026-12-15",
+  "summary": "과학뉴스",
+  "subtitle": "",
+  "created_at": "2026-12-14T05:13:08Z",
+  "updated_at": "2026-12-14T23:22:31.422Z",
+  "status": "published",
+  "featured": false,
+  "demo": false,
+  "cover": "/media/pressroom/pressroom-91-photo-94.jpg",
+  "cover_alt": "과학뉴스",
+  "cover_caption": "",
+  "cover_credit": "",
+  "body": "![과학뉴스](/media/pressroom/pressroom-91-photo-94.jpg)"
+}
