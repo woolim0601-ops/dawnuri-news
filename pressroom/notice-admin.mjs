@@ -145,9 +145,9 @@ export function createNoticeAdmin({
       </aside></div><script src="${root}/editor.js" defer></script>`, status);
   }
 
-  function confirmDelete(slug, { notice, sha }) {
+  function confirmDelete(slug, title, sha) {
     return page('공지 삭제', `${style}<h2>공지 삭제</h2>
-      <p class="warning">삭제할 공지 <strong>${esc(notice.title)}</strong></p>
+      <p class="warning">삭제할 공지 <strong>${esc(title)}</strong></p>
       <p>홈페이지 배포가 끝나면 이 공지가 목록과 상세 페이지에서 내려갑니다.</p>
       <form class="notice-admin-form" method="post" action="${deletePath(slug)}">
         <input type="hidden" name="sha" value="${esc(sha)}">
@@ -224,7 +224,9 @@ export function createNoticeAdmin({
     const current = slug ? await readNotice(slug, token) : undefined;
     if (current?.status === 404) return error('공지를 찾을 수 없어요.', 404);
     if (current && current.status !== 200) return error('공지 내용을 불러오지 못했어요.', 502);
-    if (method === 'GET') return deleting ? confirmDelete(slug, current) : noticeForm({ slug, ...current });
+    if (method === 'GET') return deleting
+      ? confirmDelete(slug, current.notice.title, current.sha)
+      : noticeForm({ slug, ...current });
 
     const contentType = req.headers.get('content-type') || '';
     if (!contentType.startsWith('application/x-www-form-urlencoded')) return error('공지 양식을 다시 열어 주세요.', 415);
