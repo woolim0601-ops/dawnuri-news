@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { runInNewContext } from 'node:vm';
 import { createNoticeAdmin } from './notice-admin.mjs';
 import { integrateNoticeAdmin } from './integrate-notice-admin.mjs';
 
@@ -28,18 +29,22 @@ function fixture({ read, writeStatus = 201 } = {}) {
     repository: 'test-owner/test-site', branch: 'main',
     requestGitHub: async (url, req) => {
       const payload = JSON.parse(req.body);
-      calls.push({ url, req, payload, notice: JSON.parse(Buffer.from(payload.content, 'base64')) });
+      const notice = payload.content ? JSON.parse(Buffer.from(payload.content, 'base64')) : undefined;
+      calls.push({ url, req, payload, notice });
       return new Response(null, { status: writeStatus });
     }
   });
   return { handle, calls };
 }
 
-test('anonymous visitors and other newsroom roles cannot read or save notices', async () => {
+test('all notice routes reject anonymous visitors and other newsroom roles', async () => {
   const { handle, calls } = fixture();
-  const others = [null, { role: 'reporter' }, { role: 'chief' }, { role: 'support_manager' }];
+  const others = [null, ...['trainee', 'reporter', 'chief', 'secretary', 'desk', 'support_manager'].map(role => ({ role }))];
   for (const user of others) {
-    for (const req of [new Request(root), submit(`${root}/new`, { title: '공지', body: '본문' })]) {
+    const routes = [root, `${root}/new`, `${root}/${slug}/edit`, `${root}/${slug}/delete`];
+    const requests = routes.flatMap(url => [new Request(url), submit(url, { sha, confirm: 'yes', title: '공지', body: '본문' })]);
+    requests.push(new Request(`${root}/editor.js`));
+    for (const req of requests) {
       const response = await handle(req, user, 'test');
       assert.equal(response.status, user ? 403 : 401);
     }
@@ -82,6 +87,72 @@ test('the newsroom list shows the published notice and its importance', async ()
   const html = await response.text();
   assert.match(html, /class="notice-admin-priority">중요<\/span>/);
   assert.match(html, /href="\/admin\/notices\/reporter-recruitment\/edit">기자 모집<\/a>/);
+  assert.match(html, /href="\/admin\/notices\/reporter-recruitment\/delete"/);
+});
+
+test('the editor previews typed text and the important flag', async () => {
+  const { handle, calls } = fixture();
+  const html = await (await handle(new Request(`${root}/new`), editor, 'test')).text();
+  assert.match(html, /data-notice-editor/);
+  assert.match(html, /src="\/admin\/notices\/editor.js" defer/);
+  const script = await handle(new Request(`${root}/editor.js`), editor, 'test');
+  assert.equal(script.status, 200);
+  assert.match(script.headers.get('content-type'), /javascript/);
+
+  const nodes = new Map(['title', 'summary', 'body', 'priority'].map(field => [`[data-notice-preview-${field}]`, {}]));
+  let onInput;
+  const elements = { title: { value: '공지 제목' }, summary: { value: '' }, body: { value: '<본문>' }, important: { checked: false } };
+  const form = { elements, addEventListener: (_event, listener) => { onInput = listener; } };
+  const preview = { querySelector: selector => nodes.get(selector) };
+  runInNewContext(await script.text(), { document: { querySelector: selector => selector.includes('editor') ? form : preview } });
+  assert.equal(nodes.get('[data-notice-preview-body]').textContent, '<본문>');
+  assert.equal(nodes.get('[data-notice-preview-summary]').hidden, true);
+  assert.equal(nodes.get('[data-notice-preview-priority]').hidden, true);
+  elements.title.value = '수정된 제목';
+  elements.important.checked = true;
+  onInput();
+  assert.equal(nodes.get('[data-notice-preview-title]').textContent, '수정된 제목');
+  assert.equal(nodes.get('[data-notice-preview-priority]').hidden, false);
+  assert.deepEqual(calls, []);
+});
+
+test('both managers can confirm and then delete a specific displayed notice', async () => {
+  const deleteUrl = `${root}/${slug}/delete`;
+  for (const user of [editor, reviewer]) {
+    const { handle, calls } = fixture({ writeStatus: 200 });
+    const form = await handle(new Request(deleteUrl), user, 'test');
+    assert.equal(form.status, 200);
+    const html = await form.text();
+    assert.match(html, /기자 모집/);
+    assert.match(html, /name="confirm" value="yes" required/);
+    assert.match(html, new RegExp(`name="sha" value="${sha}"`));
+    assert.equal(calls.length, 1);
+    assert.ok(calls[0].read);
+
+    const response = await handle(submit(deleteUrl, { sha, confirm: 'yes' }), user, 'test');
+    assert.equal(response.status, 303);
+    assert.equal(response.headers.get('location'), '/admin/notices?deleted=1');
+    const write = calls.at(-1);
+    assert.equal(write.req.method, 'DELETE');
+    assert.equal(write.url, `https://api.github.com/repos/test-owner/test-site/contents/content/notices/${slug}.json`);
+    assert.deepEqual(write.payload, { message: `notice: delete ${slug}`, sha, branch: 'main' });
+  }
+});
+
+test('deleting requires explicit confirmation and the displayed revision', async () => {
+  const deleteUrl = `${root}/${slug}/delete`;
+  const { handle, calls } = fixture();
+  const unconfirmed = await handle(submit(deleteUrl, { sha }), editor, 'test');
+  assert.equal(unconfirmed.status, 400);
+  const stale = await handle(submit(deleteUrl, { sha: 'b'.repeat(40), confirm: 'yes' }), editor, 'test');
+  assert.equal(stale.status, 409);
+  assert.equal(calls.length, 2);
+  assert.ok(calls.every(call => call.read));
+
+  const conflicting = fixture({ writeStatus: 409 });
+  const conflict = await conflicting.handle(submit(deleteUrl, { sha, confirm: 'yes' }), editor, 'test');
+  assert.equal(conflict.status, 409);
+  assert.equal(conflicting.calls.at(-1).payload.sha, sha);
 });
 
 test('a stale edit cannot overwrite a newer notice', async () => {
