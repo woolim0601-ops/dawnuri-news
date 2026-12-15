@@ -24,6 +24,7 @@ export function integrateNoticeAdmin(worker, implementation = readFileSync(modul
   const factory = replaceOne(implementation, 'export function createNoticeAdmin(', 'function createNoticeAdmin(');
   let result = replaceOne(worker, staffAnchor, `${factory.trimEnd()}
 
+widePages.add('공지사항 관리');
 const manageSiteNotices = createNoticeAdmin({
   canPublish, page, error, go, esc, linkButton, githubRead, githubDecodedContent,
   utf8Base64, dateKST, repository: GH_REPO, branch: GH_BRANCH
