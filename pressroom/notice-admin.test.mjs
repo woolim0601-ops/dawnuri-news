@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { runInNewContext } from 'node:vm';
 import { createNoticeAdmin } from './notice-admin.mjs';
 import { integrateNoticeAdmin } from './integrate-notice-admin.mjs';
 
@@ -21,7 +20,7 @@ function fixture({ read, writeStatus = 201 } = {}) {
     error: (msg, status) => new Response(msg, { status }),
     go: location => new Response(null, { status: 303, headers: { location } }),
     esc: value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;'),
-    linkButton: () => '',
+    linkButton: (href, text) => `<div class="page-back-actions"><a class="back-link" href="${href}">${text}</a></div>`,
     githubRead: async (...args) => { calls.push({ read: args[0] }); return read?.(...args) ?? existing(); },
     githubDecodedContent: item => item.content,
     utf8Base64: source => Buffer.from(source, 'utf8').toString('base64'),
@@ -43,7 +42,6 @@ test('all notice routes reject anonymous visitors and other newsroom roles', asy
   for (const user of others) {
     const routes = [root, `${root}/new`, `${root}/${slug}/edit`, `${root}/${slug}/delete`];
     const requests = routes.flatMap(url => [new Request(url), submit(url, { sha, confirm: 'yes', title: '공지', body: '본문' })]);
-    requests.push(new Request(`${root}/editor.js`));
     for (const req of requests) {
       const response = await handle(req, user, 'test');
       assert.equal(response.status, user ? 403 : 401);
@@ -79,41 +77,34 @@ test('review managers can change an existing notice and turn off importance', as
   assert.equal(write.payload.sha, sha);
 });
 
-test('the newsroom list shows the published notice and its importance', async () => {
+test('the newsroom list uses the article cards and shows notice status and actions', async () => {
   const { handle } = fixture({ read: path => path.startsWith('/contents/content/notices?')
     ? { status: 200, data: [{ type: 'file', name: `${slug}.json` }] } : existing() });
   const response = await handle(new Request(root), reviewer, 'test');
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /class="notice-admin-priority">중요<\/span>/);
+  assert.match(html, /class="section-header notice-admin-header"/);
+  assert.match(html, /class="article-list"><article class="brief notice-admin-card"/);
+  assert.match(html, /class="status notice-admin-priority">중요<\/span>/);
+  assert.match(html, /class="status status--approved">공개<\/span>/);
   assert.match(html, /href="\/admin\/notices\/reporter-recruitment\/edit">기자 모집<\/a>/);
-  assert.match(html, /href="\/admin\/notices\/reporter-recruitment\/delete"/);
+  assert.match(html, /class="button-link" href="\/admin\/notices\/reporter-recruitment\/edit" aria-label="기자 모집 수정"/);
+  assert.match(html, /class="button-link button-link--danger" href="\/admin\/notices\/reporter-recruitment\/delete"/);
 });
 
-test('the editor previews typed text and the important flag', async () => {
+test('both notice forms have the shared back button and omit the live preview', async () => {
   const { handle, calls } = fixture();
-  const html = await (await handle(new Request(`${root}/new`), editor, 'test')).text();
-  assert.match(html, /data-notice-editor/);
-  assert.match(html, /src="\/admin\/notices\/editor.js" defer/);
-  const script = await handle(new Request(`${root}/editor.js`), editor, 'test');
-  assert.equal(script.status, 200);
-  assert.match(script.headers.get('content-type'), /javascript/);
-
-  const nodes = new Map(['title', 'summary', 'body', 'priority'].map(field => [`[data-notice-preview-${field}]`, {}]));
-  let onInput;
-  const elements = { title: { value: '공지 제목' }, summary: { value: '' }, body: { value: '<본문>' }, important: { checked: false } };
-  const form = { elements, addEventListener: (_event, listener) => { onInput = listener; } };
-  const preview = { querySelector: selector => nodes.get(selector) };
-  runInNewContext(await script.text(), { document: { querySelector: selector => selector.includes('editor') ? form : preview } });
-  assert.equal(nodes.get('[data-notice-preview-body]').textContent, '<본문>');
-  assert.equal(nodes.get('[data-notice-preview-summary]').hidden, true);
-  assert.equal(nodes.get('[data-notice-preview-priority]').hidden, true);
-  elements.title.value = '수정된 제목';
-  elements.important.checked = true;
-  onInput();
-  assert.equal(nodes.get('[data-notice-preview-title]').textContent, '수정된 제목');
-  assert.equal(nodes.get('[data-notice-preview-priority]').hidden, false);
-  assert.deepEqual(calls, []);
+  for (const path of ['/new', `/${slug}/edit`]) {
+    const response = await handle(new Request(root + path), editor, 'test');
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.match(html, /class="notice-admin-form" method="post"/);
+    assert.match(html, /<\/form><div class="page-back-actions"><a class="back-link" href="\/admin\/notices">공지 목록<\/a>/);
+    assert.doesNotMatch(html, /미리보기|data-notice-preview|editor\.js/);
+  }
+  const removedScript = await handle(new Request(root + '/editor.js'), editor, 'test');
+  assert.equal(removedScript.status, 404);
+  assert.ok(calls.every(call => call.read));
 });
 
 test('both managers can confirm and then delete a specific displayed notice', async () => {
@@ -173,6 +164,7 @@ test('an empty notice stays in the form and does not reach GitHub', async () => 
 
 test('the production integration uses the authenticated route and the existing role guard', () => {
   const worker = [
+    "const widePages=new Set(['기사 원고 관리']);",
     "const canPublish=user=>!!user&&['editor','review_manager'].includes(user.role);",
     "const staffPrefix='/api/members/staff';",
     'function dashboard(user) { return `<a class="dashboard-card" href="/account">내 계정</a>`; }',
@@ -183,6 +175,7 @@ test('the production integration uses the authenticated route and the existing r
     '}'
   ].join('\n');
   const updated = integrateNoticeAdmin(worker);
+  assert.match(updated, /widePages\.add\('공지사항 관리'\)/);
   assert.ok(updated.indexOf('return await manageSiteNotices(req, user, env.GITHUB_TOKEN)') > updated.indexOf('const user=await loggedIn(req,db);'));
   assert.match(updated, /\$\{canPublish\(user\)\?'<a class="dashboard-card" href="\/admin\/notices">/);
   assert.throws(() => integrateNoticeAdmin(worker.replace("'review_manager'", "'chief'")), /role/);
